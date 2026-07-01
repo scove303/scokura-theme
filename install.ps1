@@ -218,7 +218,7 @@ try { Set-Alias -Name btop -Value Start-Btop -Force } catch {}
 function Start-Bonsai {
     $script = Join-Path ([Environment]::GetFolderPath("MyDocuments")) "PowerShell\cbonsai.py"
     if (Test-Path $script) {
-        python $script
+        python $script $args
     } else {
         Write-Warning "cbonsai.py not found."
     }
@@ -243,7 +243,7 @@ Set-Alias -Name matrix -Value Start-Matrix -Force
 function Start-Bontrix {
     $script = Join-Path ([Environment]::GetFolderPath("MyDocuments")) "PowerShell\cbontrix.py"
     if (Test-Path $script) {
-        python $script
+        python $script $args
     } else {
         Write-Warning "cbontrix.py not found."
     }
