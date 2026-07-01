@@ -25,6 +25,14 @@
       "key": "Kernel"
     },
     {
+      "type": "theme",
+      "key": "Theme"
+    },
+    {
+      "type": "cursor",
+      "key": "Cursor"
+    },
+    {
       "type": "cpu",
       "key": "CPU"
     },
@@ -43,6 +51,14 @@
     {
       "type": "disk",
       "key": "Disk"
+    },
+    {
+      "type": "localip",
+      "key": "Local IP"
+    },
+    {
+      "type": "battery",
+      "key": "Battery"
     }
   ]
 }
