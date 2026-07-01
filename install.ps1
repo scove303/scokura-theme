@@ -264,19 +264,19 @@ export LC_ALL=en_US.UTF-8
 clear
 
 # 1. Randomize catgirl logo
-art_dir="\$env:USERPROFILE/.config/fastfetch/art"
+art_dir="\$HOME/.config/fastfetch/art"
 if [ -d "\$art_dir" ]; then
     files=("\$art_dir"/*.txt)
     if [ \${#files[@]} -gt 0 ]; then
         random_file="\${files[RANDOM % \${#files[@]}]}"
-        cp "$random_file" "\$env:USERPROFILE/.config/fastfetch/catgirl.txt"
+        cp "\$random_file" "\$HOME/.config/fastfetch/catgirl.txt"
     fi
 fi
 
 # 2. Randomize background wallpaper
-bg_dir="\$env:USERPROFILE/OneDrive/Documents/PowerShell/backgrounds"
+bg_dir="\$HOME/OneDrive/Documents/PowerShell/backgrounds"
 if [ ! -d "\$bg_dir" ]; then
-    bg_dir="\$env:USERPROFILE/Documents/PowerShell/backgrounds"
+    bg_dir="\$HOME/Documents/PowerShell/backgrounds"
 fi
 if [ -d "\$bg_dir" ]; then
     bgs=("\$bg_dir"/*.jpg)
@@ -289,7 +289,38 @@ fi
 if command -v fastfetch &> /dev/null; then
     fastfetch
 fi
-eval "\$(oh-my-posh init bash --config '\$env:USERPROFILE/Documents/PowerShell/scokura.omp.json')"
+
+# Dynamic Random Greetings
+greetings=(
+    "おかえり、scoveちゃん！今日も頑張ろうね！ 🌸"
+    "Hello scove-chan! Have a wonderful day of coding! ✧( ☌ - ☌ )"
+    "Nya~ Welcome back! You are doing amazing! 🐾"
+    "Keep coding, keep shining! (◕‿◕✿)"
+    "🌸 Cherry blossoms are blooming, and so is your code! ⛩️"
+    "Ganbare! You've got this! ( •̀ 🐳 • host )"
+)
+random_greeting=\${greetings[\$RANDOM % \${#greetings[@]}]}
+echo -e "\n\e[35m\$random_greeting\e[0m\n"
+
+# Custom Git & Utility Shortcuts
+gac() {
+    git add .
+    git commit -m "\${1:-cute commit 🌸}"
+}
+alias gp="git push"
+alias gs="git status"
+alias gl="git log -n 10 --oneline"
+alias weather="curl -s wttr.in?m"
+
+# Initialize zoxide and fzf
+if command -v zoxide &> /dev/null; then
+    eval "\$(zoxide init bash)"
+fi
+if command -v fzf &> /dev/null; then
+    eval "\$(fzf --bash)"
+fi
+
+eval "\$(oh-my-posh init bash --config \"\$HOME/OneDrive/Documents/PowerShell/scokura.omp.json\")"
 "@
 
 $bashProfileScript = @'

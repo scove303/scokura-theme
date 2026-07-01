@@ -104,9 +104,9 @@ fi
 EOF
         
         if [ "$shell_name" == "bash" ]; then
-            echo 'eval "$(oh-my-posh init bash --config '\''$HOME/.config/oh-my-posh/scokura.omp.json'\'')"' >> "$rc_file"
+            echo 'eval "$(oh-my-posh init bash --config "$HOME/.config/oh-my-posh/scokura.omp.json")"' >> "$rc_file"
         elif [ "$shell_name" == "zsh" ]; then
-            echo 'eval "$(oh-my-posh init zsh --config '\''$HOME/.config/oh-my-posh/scokura.omp.json'\'')"' >> "$rc_file"
+            echo 'eval "$(oh-my-posh init zsh --config "$HOME/.config/oh-my-posh/scokura.omp.json")"' >> "$rc_file"
         fi
         
         echo "# SCOKURA-THEME END" >> "$rc_file"
