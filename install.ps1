@@ -45,6 +45,15 @@ if (-not (Get-Command btop -ErrorAction SilentlyContinue)) {
     Write-Host "btop4win is already installed." -ForegroundColor Green
 }
 
+# Install rusty-rain via Winget
+$rustyExe = Join-Path $env:LOCALAPPDATA "Microsoft\WinGet\Packages\cowboy8625.rusty-rain_Microsoft.Winget.Source_8wekyb3d8bbwe\rusty-rain.exe"
+if (-not (Test-Path $rustyExe) -and -not (Get-Command rusty-rain -ErrorAction SilentlyContinue)) {
+    Write-Host "Installing rusty-rain..." -ForegroundColor Cyan
+    winget install cowboy8625.rusty-rain -s winget --accept-source-agreements --accept-package-agreements | Out-Null
+} else {
+    Write-Host "rusty-rain is already installed." -ForegroundColor Green
+}
+
 
 # 3. Create Fastfetch Config Directory
 $fastfetchDir = Join-Path $env:USERPROFILE ".config\fastfetch"
@@ -217,11 +226,16 @@ function Start-Bonsai {
 Set-Alias -Name cbonsai -Value Start-Bonsai -Force
 
 function Start-Matrix {
-    $script = Join-Path ([Environment]::GetFolderPath("MyDocuments")) "PowerShell\matrix.py"
-    if (Test-Path $script) {
-        python $script
+    $rustyExe = Join-Path $env:LOCALAPPDATA "Microsoft\WinGet\Packages\cowboy8625.rusty-rain_Microsoft.Winget.Source_8wekyb3d8bbwe\rusty-rain.exe"
+    if (Test-Path $rustyExe) {
+        & $rustyExe -g jap -C 255,182,193 -H 255,240,245
     } else {
-        Write-Warning "matrix.py not found."
+        $script = Join-Path ([Environment]::GetFolderPath("MyDocuments")) "PowerShell\matrix.py"
+        if (Test-Path $script) {
+            python $script
+        } else {
+            Write-Warning "matrix.py not found."
+        }
     }
 }
 Set-Alias -Name matrix -Value Start-Matrix -Force

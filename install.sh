@@ -7,8 +7,8 @@ set -e
 echo -e "\e[35m🌸 Starting scokura-theme installation for Arch Linux...\e[0m"
 
 # 1. Install packages via pacman
-echo -e "\e[36mInstalling required packages (oh-my-posh, fastfetch, ttf-fira-code-nerd, zoxide, fzf)...\e[0m"
-sudo pacman -S --needed --noconfirm oh-my-posh fastfetch ttf-fira-code-nerd zoxide fzf
+echo -e "\e[36mInstalling required packages (oh-my-posh, fastfetch, ttf-fira-code-nerd, zoxide, fzf, cmatrix, cbonsai)...\e[0m"
+sudo pacman -S --needed --noconfirm oh-my-posh fastfetch ttf-fira-code-nerd zoxide fzf cmatrix cbonsai
 
 # 2. Install custom fonts (KaoriGel & CatgirlSystemFont)
 echo -e "\e[36mInstalling custom fonts...\e[0m"
@@ -25,13 +25,16 @@ cp ./fastfetch/config.jsonc "$FF_DIR/"
 cp ./fastfetch/art/*.txt "$FF_DIR/art/"
 cp ./fastfetch/art/catgirl1.txt "$FF_DIR/catgirl.txt"
 
-# 4. Copy OMP Config and Wallpapers
-echo -e "\e[36mCopying Oh My Posh configuration & wallpapers...\e[0m"
+# 4. Copy OMP Config, Wallpapers, and Animations
+echo -e "\e[36mCopying Oh My Posh configuration, wallpapers, & animations...\e[0m"
 OMP_DIR="$HOME/.config/oh-my-posh"
 mkdir -p "$OMP_DIR/backgrounds"
 cp ./scokura.omp.json "$OMP_DIR/"
 cp ./backgrounds/*.jpg "$OMP_DIR/backgrounds/"
 cp "$OMP_DIR/backgrounds/bg1.jpg" "$OMP_DIR/sakura_bg.jpg"
+cp ./cbonsai.py "$OMP_DIR/"
+cp ./matrix.py "$OMP_DIR/"
+cp ./cbontrix.py "$OMP_DIR/"
 
 # 5. Helper function to append shell configurations
 configure_shell() {
@@ -89,10 +92,26 @@ gac() {
     git add .
     git commit -m "${1:-cute commit 🌸}"
 }
-alias gp="git push"
-alias gs="git status"
-alias gl="git log -n 10 --oneline"
+alias gpush="git push"
+alias gst="git status"
+alias glog="git log -n 10 --oneline"
 alias weather="curl -s wttr.in?m"
+
+# Zen clear
+c() {
+    clear
+    echo -e "\n  ⛩️  Cherry blossoms are blooming... 🌸\n"
+}
+alias clear="c"
+
+# Bonsai & Matrix animations (C-compiled versions)
+alias cbonsai="cbonsai"
+alias matrix="cmatrix -C magenta"
+
+# cbontrix fallback wrapper using Python overlay
+cbontrix() {
+    python3 "$HOME/.config/oh-my-posh/cbontrix.py"
+}
 
 # Initialize zoxide and fzf
 if command -v zoxide &> /dev/null; then
