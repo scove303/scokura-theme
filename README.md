@@ -81,6 +81,24 @@ Type **`lt`** to visualize your current folder hierarchy. You can also specify f
 lt -Path .\src -Depth 1
 ```
 
+## 🗑️ Uninstallation
+
+If you ever want to remove `scokura-theme` and restore everything back to your default system settings, you can run the uninstaller script:
+
+### 💻 Windows:
+Open a PowerShell terminal inside the repository and run:
+```powershell
+.\uninstall.ps1
+```
+
+### ❄️ Arch Linux:
+Make the uninstaller script executable and run it:
+```bash
+chmod +x ./uninstall.sh
+./uninstall.sh
+```
+
 ---
 
 *Co-created with love by scove & Antigravity (Advanced Agentic Coding at Google DeepMind)* 🌸✨
+

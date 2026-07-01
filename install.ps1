@@ -261,6 +261,14 @@ foreach ($p in $profilePaths) {
     if (-not (Test-Path $parent)) {
         New-Item -Path $parent -ItemType Directory -Force | Out-Null
     }
+    # Back up existing profile if not already backed up
+    if (Test-Path $p) {
+        $bak = "$p.bak"
+        if (-not (Test-Path $bak)) {
+            Write-Host "Backing up existing profile to: $bak" -ForegroundColor Cyan
+            Copy-Item -Path $p -Destination $bak -Force
+        }
+    }
     Set-Content -Path $p -Value $profileScript -Encoding utf8
     Write-Host "Configured PowerShell Profile: $p" -ForegroundColor Green
 }
