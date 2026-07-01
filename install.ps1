@@ -273,10 +273,10 @@ function Register-App {
     $customAppsPath = Join-Path ([Environment]::GetFolderPath("MyDocuments")) "PowerShell\custom_apps.ps1"
     $appFunction = @"
 
-function Start-$appName {
+function global:Start-$appName {
     Start-Process -FilePath "$finalExe"
 }
-Set-Alias -Name $appName -Value Start-$appName -Force
+Set-Alias -Name $appName -Value Start-$appName -Force -Scope Global
 "@
 
     Add-Content -Path $customAppsPath -Value $appFunction -Encoding utf8
