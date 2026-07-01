@@ -47,7 +47,6 @@ class Bonsai:
             self.buf[y][x] = char
             self.colors[y][x] = color
             if self.args.live:
-                # Direct ANSI draw for smooth organic real-time growth
                 sys.stdout.write(f"\033[{y+1};{x+1}H{color}{char}")
                 sys.stdout.flush()
                 time.sleep(self.args.time)
@@ -191,6 +190,38 @@ class Bonsai:
         sys.stdout.write("\n".join(out) + RESET)
         sys.stdout.flush()
 
+def check_key():
+    if os.name == 'nt':
+        import msvcrt
+        if msvcrt.kbhit():
+            msvcrt.getch()
+            return True
+    else:
+        import select
+        r, _, _ = select.select([sys.stdin], [], [], 0)
+        if r:
+            sys.stdin.read(1)
+            return True
+    return False
+
+def bloom_step(bonsai, height, pot_rows, width):
+    branches = []
+    for y in range(height):
+        for x in range(width):
+            if bonsai.buf[y][x] in ["|", "/", "\\", "~"]:
+                branches.append((x, y))
+    
+    if branches:
+        bx, by = random.choice(branches)
+        if by < height - pot_rows - 2:
+            dx = random.choice([-2, -1, 1, 2])
+            dy = random.choice([-1, 0, 0, 1])
+            if random.random() < 0.75:
+                bonsai.draw_leaf_cluster(bx + dx, by + dy)
+            else:
+                bonsai.grow_branch(bx + dx, by + dy, DYING, random.randint(1, 2), 10)
+    time.sleep(0.15)
+
 def run_lifecycle(args):
     try:
         cols, rows = os.get_terminal_size()
@@ -211,7 +242,6 @@ def run_lifecycle(args):
             else:
                 random.seed()
                 
-            # Resize query
             try:
                 curr_cols, curr_rows = os.get_terminal_size()
                 if curr_cols != width or curr_rows - 2 != height:
@@ -231,21 +261,29 @@ def run_lifecycle(args):
             trunk_y = height - pot_rows - 1
             bonsai.grow_branch(trunk_x, trunk_y, TRUNK, args.life, 0)
             
-            # Render complete screen buffer once at the end
             bonsai.draw_message()
             bonsai.draw_buffer()
             
             if not (args.infinite or args.screensaver):
+                # Standard mode: keep blooming side foliage until keypress
+                sys.stdout.write(f"\033[{height+1};1H{RESET}🌸 Press any key to exit... ")
+                sys.stdout.flush()
+                while not check_key():
+                    bloom_step(bonsai, height, pot_rows, width)
                 break
+            else:
+                # Screensaver/Infinite mode: bloom for the wait time
+                start_wait = time.time()
+                while (time.time() - start_wait) < args.wait:
+                    if check_key():
+                        return
+                    bloom_step(bonsai, height, pot_rows, width)
                 
-            # Wait for next tree
-            time.sleep(args.wait)
-            sys.stdout.write("\033[2J\033[H")
-            sys.stdout.flush()
+                sys.stdout.write("\033[2J\033[H")
+                sys.stdout.flush()
     except KeyboardInterrupt:
         pass
     finally:
-        # Show cursor and reset
         sys.stdout.write("\033[?25h\033[2J\033[H")
         sys.stdout.flush()
 
