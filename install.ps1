@@ -226,13 +226,13 @@ function Start-Bonsai {
 Set-Alias -Name cbonsai -Value Start-Bonsai -Force
 
 function Start-Matrix {
-    $script = Join-Path ([Environment]::GetFolderPath("MyDocuments")) "PowerShell\matrix.py"
-    if (Test-Path $script) {
-        python $script
+    $rustyExe = Join-Path $env:LOCALAPPDATA "Microsoft\WinGet\Packages\cowboy8625.rusty-rain_Microsoft.Winget.Source_8wekyb3d8bbwe\rusty-rain.exe"
+    if (Test-Path $rustyExe) {
+        & $rustyExe -g jap -C 255,182,193 -H 255,240,245
     } else {
-        $rustyExe = Join-Path $env:LOCALAPPDATA "Microsoft\WinGet\Packages\cowboy8625.rusty-rain_Microsoft.Winget.Source_8wekyb3d8bbwe\rusty-rain.exe"
-        if (Test-Path $rustyExe) {
-            & $rustyExe -g jap -C 255,182,193 -H 255,240,245
+        $script = Join-Path ([Environment]::GetFolderPath("MyDocuments")) "PowerShell\matrix.py"
+        if (Test-Path $script) {
+            python $script
         } else {
             Write-Warning "matrix.py not found."
         }
