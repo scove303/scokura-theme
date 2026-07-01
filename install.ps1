@@ -163,23 +163,20 @@ function Git-AddCommit {
 }
 Set-Alias -Name gac -Value Git-AddCommit -Force
 function Git-Push { git push }
-Set-Alias -Name gp -Value Git-Push -Force
+Set-Alias -Name gpush -Value Git-Push -Force
 function Git-Status { git status }
-Set-Alias -Name gs -Value Git-Status -Force
+Set-Alias -Name gst -Value Git-Status -Force
 function Git-Log { git log -n 10 --oneline }
-Set-Alias -Name gl -Value Git-Log -Force
+Set-Alias -Name glog -Value Git-Log -Force
 
 function Get-Weather {
     curl.exe -s "wttr.in?m"
 }
 Set-Alias -Name weather -Value Get-Weather -Force
 
-# Initialize zoxide and fzf
-if (Get-Command zoxide -ErrorAction SilentlyContinue) {
-    Invoke-Expression (& { zoxide init powershell | Out-String })
-}
+# Initialize fzf (zoxide is initialized via cache script later to optimize speed)
 if (Get-Command fzf -ErrorAction SilentlyContinue) {
-    Invoke-Expression (& { fzf --powershell | Out-String })
+    Invoke-Expression (& { fzf --powershell 2>$null | Out-String })
 }
 
 try {
@@ -230,8 +227,19 @@ if (Test-Path $artDir) {
 if (Get-Command fastfetch -ErrorAction SilentlyContinue) {
     fastfetch
 }
+$poshCache = Join-Path ([Environment]::GetFolderPath("MyDocuments")) "PowerShell\oh-my-posh-cache.ps1"
 if (Get-Command oh-my-posh -ErrorAction SilentlyContinue) {
-    Invoke-Expression (& { (oh-my-posh init pwsh --config $poshTheme | Out-String) })
+    if (-not (Test-Path $poshCache)) {
+        oh-my-posh init pwsh --config $poshTheme 2>$null | Out-File -FilePath $poshCache -Encoding utf8 -Force
+    }
+    . $poshCache 2>$null
+}
+$zoxideCache = Join-Path ([Environment]::GetFolderPath("MyDocuments")) "PowerShell\zoxide-cache.ps1"
+if (Get-Command zoxide -ErrorAction SilentlyContinue) {
+    if (-not (Test-Path $zoxideCache)) {
+        zoxide init --cmd z powershell 2>$null | Out-File -FilePath $zoxideCache -Encoding utf8 -Force
+    }
+    . $zoxideCache 2>$null
 }
 
 # Dynamic Random Greetings (Base64 encoded to prevent legacy Windows PowerShell ANSI encoding parsing crashes)
