@@ -475,7 +475,7 @@ if command -v fzf &> /dev/null; then
     eval "\$(fzf --bash)"
 fi
 
-eval "\$(oh-my-posh init bash --config \"\$HOME/OneDrive/Documents/PowerShell/scokura.omp.json\")"
+eval "\$(oh-my-posh init bash --config \"\$(cygpath -m \"\$HOME/OneDrive/Documents/PowerShell/scokura.omp.json\")\")"
 "@
 
 $bashProfileScript = @'
