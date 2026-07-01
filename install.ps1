@@ -231,16 +231,17 @@ if (Get-Command oh-my-posh -ErrorAction SilentlyContinue) {
     Invoke-Expression (& { (oh-my-posh init pwsh --config $poshTheme | Out-String) })
 }
 
-# Dynamic Random Greetings
-$greetings = @(
-    "おかえり、scoveちゃん！今日も頑張ろうね！ 🌸",
-    "Hello scove-chan! Have a wonderful day of coding! ✧( ☌ - ☌ )",
-    "Nya~ Welcome back! You are doing amazing! 🐾",
-    "Keep coding, keep shining! (◕‿◕✿)",
-    "🌸 Cherry blossoms are blooming, and so is your code! ⛩️",
-    "Ganbare! You've got this! ( •̀ 🐳 •́ )"
+# Dynamic Random Greetings (Base64 encoded to prevent legacy Windows PowerShell ANSI encoding parsing crashes)
+$greetingsEncoded = @(
+    "44GK44GL44GI44KK44CBc2NvdmXjgaHjgoPjgpPvvIHku4rml6XjgoLpoJHlvLXjgo3jgYbjga3vvIEg8J+MuA==",
+    "SGVsbG8gc2NvdmUtY2hhbiEgSGF2ZSBhIHdvbmRlcmZ1bCBkYXkgb2YgY29kaW5nIS DinKcoIOKYjCAtIOKYjCAp",
+    "TnlhfiBXZWxjb21lIGJhY2shIFlvdSBhcmUgZG9pbmcgYW1hemluZyEg8J+Qvg==",
+    "S2VlcCBjb2RpbmcsIGtlZXAgc2hpbmluZyEgKOKXleKAv+KXleKcvyk=",
+    "8J+MuCBDaGVycnkgYmxvc3NvbXMgYXJlIGJsb29taW5nLCBhbmQgc28gaXMgeW91ciBjb2RlISDim6nvuI8=",
+    "R2FuYmFyZSEgWW91J3ZlIGdvdCB0aGlzISAoIOKAosyAIPCfkLMg4oCizIEgKQ=="
 )
-$randomGreeting = $greetings | Get-Random
+$randomGreetingEncoded = $greetingsEncoded | Get-Random
+$randomGreeting = [System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String($randomGreetingEncoded))
 Write-Host "`n$randomGreeting`n" -ForegroundColor Magenta
 '@
 
