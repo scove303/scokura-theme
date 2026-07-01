@@ -37,6 +37,14 @@ if (-not (Get-Command fzf -ErrorAction SilentlyContinue)) {
     Write-Host "Fzf is already installed." -ForegroundColor Green
 }
 
+# Install btop4win via Winget
+if (-not (Get-Command btop -ErrorAction SilentlyContinue)) {
+    Write-Host "Installing btop4win..." -ForegroundColor Cyan
+    winget install aristocratos.btop4win -s winget --accept-source-agreements --accept-package-agreements | Out-Null
+} else {
+    Write-Host "btop4win is already installed." -ForegroundColor Green
+}
+
 
 # 3. Create Fastfetch Config Directory
 $fastfetchDir = Join-Path $env:USERPROFILE ".config\fastfetch"
@@ -64,6 +72,8 @@ if (-not (Test-Path $psBgDir)) {
     New-Item -Path $psBgDir -ItemType Directory -Force | Out-Null
 }
 Copy-Item -Path (Join-Path $repoPath "scokura.omp.json") -Destination $psDocDir -Force
+Copy-Item -Path (Join-Path $repoPath "cbonsai.py") -Destination $psDocDir -Force
+Copy-Item -Path (Join-Path $repoPath "matrix.py") -Destination $psDocDir -Force
 Copy-Item -Path (Join-Path $repoPath "backgrounds\*.jpg") -Destination $psBgDir -Force
 Copy-Item -Path (Join-Path $psBgDir "bg1.jpg") -Destination (Join-Path $psDocDir "sakura_bg.jpg") -Force
 
@@ -427,6 +437,32 @@ if (Test-Path $wtSettingsPath) {
     try {
         $json = Get-Content $wtSettingsPath -Raw | ConvertFrom-Json
         
+        # Add Sakura Window Theme
+        $themeName = "Sakura Theme"
+        $hasTheme = $false
+        if ($null -eq $json.themes) { $json.themes = @() }
+        foreach ($t in $json.themes) {
+            if ($t.name -eq $themeName) { $hasTheme = $true; break }
+        }
+        if (-not $hasTheme) {
+            $newTheme = @{
+                name = $themeName
+                tabRow = @{
+                    background = "#221A24"
+                    unfocusedBackground = "#1A131C"
+                }
+                tab = @{
+                    background = "#2A222D"
+                    unfocusedBackground = "#1A131C"
+                }
+                window = @{
+                    applicationTheme = "dark"
+                }
+            }
+            $json.themes += $newTheme
+        }
+        $json.theme = $themeName
+
         $schemeName = "Sakura Pastel"
         $hasScheme = $false
         if ($null -eq $json.schemes) { $json.schemes = @() }

@@ -30,6 +30,8 @@ $psDocDir = Join-Path [Environment]::GetFolderPath("MyDocuments") "PowerShell"
 Remove-Item -Path (Join-Path $psDocDir "oh-my-posh-cache.ps1") -ErrorAction SilentlyContinue
 Remove-Item -Path (Join-Path $psDocDir "zoxide-cache.ps1") -ErrorAction SilentlyContinue
 Remove-Item -Path (Join-Path $psDocDir "scokura.omp.json") -ErrorAction SilentlyContinue
+Remove-Item -Path (Join-Path $psDocDir "cbonsai.py") -ErrorAction SilentlyContinue
+Remove-Item -Path (Join-Path $psDocDir "matrix.py") -ErrorAction SilentlyContinue
 Remove-Item -Path (Join-Path $psDocDir "sakura_bg.jpg") -ErrorAction SilentlyContinue
 if (Test-Path (Join-Path $psDocDir "backgrounds")) {
     Remove-Item -Path (Join-Path $psDocDir "backgrounds") -Recurse -Force -ErrorAction SilentlyContinue
@@ -78,6 +80,21 @@ if (Test-Path $wtSettingsPath) {
     try {
         $json = Get-Content $wtSettingsPath -Raw | ConvertFrom-Json
         
+        # Remove Sakura Window Theme
+        $themeName = "Sakura Theme"
+        if ($null -ne $json.themes) {
+            $newThemes = @()
+            foreach ($t in $json.themes) {
+                if ($t.name -ne $themeName) {
+                    $newThemes += $t
+                }
+            }
+            $json.themes = $newThemes
+        }
+        if ($null -ne $json.theme -and $json.theme -eq $themeName) {
+            $json.PSObject.Properties.Remove("theme")
+        }
+
         # Remove Sakura Pastel color scheme
         $schemeName = "Sakura Pastel"
         if ($null -ne $json.schemes) {

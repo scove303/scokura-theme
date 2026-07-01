@@ -43,7 +43,12 @@ W-Welcome to **scokura-theme** (scove + sakura)!! 🌸 It's a super-duper cute a
 - 🌸 **Sakura Pastel Color Scheme:** A very comfy-womfy custom palette featuring dark cherry/lavender backgrounds with soft pink, lavender, and white accents!
 - 🐾 **Dynamic Catgirl ASCII Art:** Automatically picks one of 5 different cute catgirl ASCII logos every time you open your terminal! ≽^•⩊•^≼
 - ⛩️ **`lt` (List-Tree) Command:** A custom directory visualizer using standard Japanese Zenkaku symbols (`☖` for folders, `⛩️` for git root, `✿` for configs) ensuring 100% font rendering support!
-- 💎 **Glassmorphic Acrylic Transparency:** Styled with a subtle 15% opacity Sakura vector branch background!
+- 💎 **Glassmorphic Acrylic Transparency:** Custom styled with a beautiful 70% window transparency and a subtle 15% opacity Sakura vector branch background!
+- 🎨 **Sakura Window Theme:** Styles your Windows Terminal tabs and title bar with rounded borders and a matching cherry-lavender pastel theme!
+- 🌲 **`cbonsai` Animation:** A custom Python script that grows a beautiful animated Japanese Bonsai tree with blooming cherry blossoms live on your terminal!
+- 🧬 **`matrix` Screensaver:** A gorgeous cascading Matrix code rain screensaver custom-colored in soft Sakura pink!
+- 📊 **`btop` Dashboard:** Custom-themed system monitor showing CPU, GPU, memory, disks, and network graphs in beautiful Sakura colors with transparent backgrounds!
+- 🎐 **Zen `clear`:** Wiping your terminal now prints a small Japanese Torii gate `⛩️` and a Zen message instead of leaving you in a blank screen!
 
 ---
 
@@ -116,6 +121,18 @@ Type **`lt`** to visualize your current folder hierarchy. You can also specify f
 ```powershell
 lt -Path .\src -Depth 1
 ```
+
+### 🌲 `cbonsai` Tree
+Type **`cbonsai`** to watch a beautiful, randomized Japanese Bonsai tree grow live in your terminal! Press **`Enter`** to exit back to the prompt.
+
+### 🧬 `matrix` Rain
+Type **`matrix`** to run a screensaver of code rain in custom Sakura Pink. Press **`Ctrl + C`** to stop it.
+
+### 📊 `btop` Monitor
+Type **`btop`** to launch a full-featured, mouse-interactive dashboard system monitor customized in Sakura colors!
+
+### 🎐 Zen `clear`
+Type **`clear`** or **`c`** to wipe your terminal. Instead of a blank screen, it will clear and print a custom Torii gate `⛩️` and a Zen greeting!
 
 ## 🗑️ Uninstallation
 
