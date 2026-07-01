@@ -37,13 +37,18 @@ Copy-Item -Path (Join-Path $repoPath "fastfetch\art\*.txt") -Destination $artDir
 # Create initial catgirl.txt
 Copy-Item -Path (Join-Path $artDir "catgirl1.txt") -Destination (Join-Path $fastfetchDir "catgirl.txt") -Force
 
-# Copy OMP config and background to PowerShell directory
-$psDocDir = Join-Path [Environment]::GetFolderPath("MyDocuments") "PowerShell"
+# Copy OMP config, backgrounds and initial background to PowerShell directory
+$psDocDir = Join-Path ([Environment]::GetFolderPath("MyDocuments")) "PowerShell"
+$psBgDir = Join-Path $psDocDir "backgrounds"
 if (-not (Test-Path $psDocDir)) {
     New-Item -Path $psDocDir -ItemType Directory -Force | Out-Null
 }
+if (-not (Test-Path $psBgDir)) {
+    New-Item -Path $psBgDir -ItemType Directory -Force | Out-Null
+}
 Copy-Item -Path (Join-Path $repoPath "scokura.omp.json") -Destination $psDocDir -Force
-Copy-Item -Path (Join-Path $repoPath "sakura_bg.jpg") -Destination $psDocDir -Force
+Copy-Item -Path (Join-Path $repoPath "backgrounds\*.jpg") -Destination $psBgDir -Force
+Copy-Item -Path (Join-Path $psBgDir "bg1.jpg") -Destination (Join-Path $psDocDir "sakura_bg.jpg") -Force
 
 # 5. Configure PowerShell Profiles
 $profilePaths = @(
@@ -155,6 +160,18 @@ Set-PSReadLineOption @psReadLineOptions
 
 # Run Fastfetch & Init OMP
 try { Clear-Host } catch {}
+
+# Randomize background wallpaper
+$bgDir = Join-Path ([Environment]::GetFolderPath("MyDocuments")) "PowerShell\backgrounds"
+if (Test-Path $bgDir) {
+    $bgFiles = Get-ChildItem -Path $bgDir -Filter *.jpg
+    if ($bgFiles) {
+        $randomBg = $bgFiles | Get-Random
+        Copy-Item -Path $randomBg.FullName -Destination (Join-Path ([Environment]::GetFolderPath("MyDocuments")) "PowerShell\sakura_bg.jpg") -Force
+    }
+}
+
+# Randomize fastfetch logo
 $artDir = Join-Path $env:USERPROFILE ".config\fastfetch\art"
 if (Test-Path $artDir) {
     $artFiles = Get-ChildItem -Path $artDir -Filter *.txt
@@ -188,14 +205,30 @@ $bashrcScript = @"
 export LANG=en_US.UTF-8
 export LC_ALL=en_US.UTF-8
 clear
+
+# 1. Randomize catgirl logo
 art_dir="\$env:USERPROFILE/.config/fastfetch/art"
 if [ -d "\$art_dir" ]; then
     files=("\$art_dir"/*.txt)
     if [ \${#files[@]} -gt 0 ]; then
         random_file="\${files[RANDOM % \${#files[@]}]}"
-        cp "\$random_file" "\$env:USERPROFILE/.config/fastfetch/catgirl.txt"
+        cp "$random_file" "\$env:USERPROFILE/.config/fastfetch/catgirl.txt"
     fi
 fi
+
+# 2. Randomize background wallpaper
+bg_dir="\$env:USERPROFILE/OneDrive/Documents/PowerShell/backgrounds"
+if [ ! -d "\$bg_dir" ]; then
+    bg_dir="\$env:USERPROFILE/Documents/PowerShell/backgrounds"
+fi
+if [ -d "\$bg_dir" ]; then
+    bgs=("\$bg_dir"/*.jpg)
+    if [ \${#bgs[@]} -gt 0 ]; then
+        random_bg="\${bgs[RANDOM % \${#bgs[@]}]}"
+        cp "\$random_bg" "\$(dirname "\$bg_dir")/sakura_bg.jpg"
+    fi
+fi
+
 if command -v fastfetch &> /dev/null; then
     fastfetch
 fi
@@ -221,6 +254,7 @@ $clinkLuaPath = Join-Path $clinkScriptDir "oh-my-posh.lua"
 $clinkScript = @"
 load(io.popen('oh-my-posh init cmd --config "$($env:USERPROFILE.Replace('\', '/'))/Documents/PowerShell/scokura.omp.json"') :read("*a"))()
 
+-- 1. Randomize catgirl logo
 local handle = io.popen('dir /b "$($env:USERPROFILE.Replace('\', '\\'))\\.config\\fastfetch\\art\\*.txt"')
 local files = {}
 for file in handle:lines() do
@@ -232,6 +266,33 @@ if #files > 0 then
     math.randomseed(os.time())
     local random_file = files[math.random(#files)]
     os.execute('copy /y "$($env:USERPROFILE.Replace('\', '\\'))\\.config\\fastfetch\\art\\' .. random_file .. '" "$($env:USERPROFILE.Replace('\', '\\'))\\.config\\fastfetch\\catgirl.txt" > nul')
+end
+
+-- 2. Randomize background wallpaper
+local bg_handle = io.popen('dir /b "$($env:USERPROFILE.Replace('\', '\\'))\\OneDrive\\Documents\\PowerShell\\backgrounds\\*.jpg"')
+if not bg_handle then
+    bg_handle = io.popen('dir /b "$($env:USERPROFILE.Replace('\', '\\'))\\Documents\\PowerShell\\backgrounds\\*.jpg"')
+end
+if bg_handle then
+    local bgs = {}
+    for bg in bg_handle:lines() do
+        table.insert(bgs, bg)
+    end
+    bg_handle:close()
+    
+    if #bgs > 0 then
+        math.randomseed(os.time())
+        local random_bg = bgs[math.random(#bgs)]
+        local oneDrivePath = "$($env:USERPROFILE.Replace('\', '\\'))\\OneDrive\\Documents\\PowerShell\\"
+        local standardPath = "$($env:USERPROFILE.Replace('\', '\\'))\\Documents\\PowerShell\\"
+        local test_handle = io.open(oneDrivePath .. "backgrounds\\bg1.jpg", "r")
+        local copy_dest = standardPath
+        if test_handle then
+            test_handle:close()
+            copy_dest = oneDrivePath
+        end
+        os.execute('copy /y "' .. copy_dest .. 'backgrounds\\' .. random_bg .. '" "' .. copy_dest .. 'sakura_bg.jpg" > nul')
+    end
 end
 
 os.execute("fastfetch")

@@ -25,11 +25,13 @@ cp ./fastfetch/config.jsonc "$FF_DIR/"
 cp ./fastfetch/art/*.txt "$FF_DIR/art/"
 cp ./fastfetch/art/catgirl1.txt "$FF_DIR/catgirl.txt"
 
-# 4. Copy OMP Config
-echo -e "\e[36mCopying Oh My Posh configuration...\e[0m"
+# 4. Copy OMP Config and Wallpapers
+echo -e "\e[36mCopying Oh My Posh configuration & wallpapers...\e[0m"
 OMP_DIR="$HOME/.config/oh-my-posh"
-mkdir -p "$OMP_DIR"
+mkdir -p "$OMP_DIR/backgrounds"
 cp ./scokura.omp.json "$OMP_DIR/"
+cp ./backgrounds/*.jpg "$OMP_DIR/backgrounds/"
+cp "$OMP_DIR/backgrounds/bg1.jpg" "$OMP_DIR/sakura_bg.jpg"
 
 # 5. Helper function to append shell configurations
 configure_shell() {
@@ -45,6 +47,8 @@ configure_shell() {
         cat << 'EOF' >> "$rc_file"
 # SCOKURA-THEME START
 clear
+
+# 1. Randomize fastfetch logo
 art_dir="$HOME/.config/fastfetch/art"
 if [ -d "$art_dir" ]; then
     files=("$art_dir"/*.txt)
@@ -53,6 +57,17 @@ if [ -d "$art_dir" ]; then
         cp "$random_file" "$HOME/.config/fastfetch/catgirl.txt"
     fi
 fi
+
+# 2. Randomize background wallpaper
+bg_dir="$HOME/.config/oh-my-posh/backgrounds"
+if [ -d "$bg_dir" ]; then
+    bgs=("$bg_dir"/*.jpg)
+    if [ ${#bgs[@]} -gt 0 ]; then
+        random_bg="${bgs[RANDOM % ${#bgs[@]}]}"
+        cp "$random_bg" "$HOME/.config/oh-my-posh/sakura_bg.jpg"
+    fi
+fi
+
 if command -v fastfetch &> /dev/null; then
     fastfetch
 fi
