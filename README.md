@@ -15,6 +15,11 @@
 
 W-Welcome to **scokura-theme** (scove + sakura)!! 🌸 It's a super-duper cute and aesthetic Japanese Sakura terminal setup for your shell! (>/////<) It has a dynamic random catgirl ASCII logo generator, a custom folder hierarchy visualizer, and a soft pastel color scheme! It works seamlessly on **Windows** (PowerShell, CMD, Git Bash) and **Arch Linux** (Bash, Zsh)! 𝑴𝒆𝒐𝒘. (•- •マ
 
+<p align="center">
+  <img src="Screenshots/screenshot1.png" width="48%" />
+  <img src="Screenshots/screenshot2.png" width="48%" />
+</p>
+
 ---
 
 ## ✨ Features
