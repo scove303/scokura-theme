@@ -1,16 +1,32 @@
 # 🌸 scokura-theme ⛩️
 
 ```text
-       　　,,
-   ,＿, -ｰ'"{
-   ゛ヌ ﾉﾉﾉﾊヾ
-   ﾉ li.ﾟ ヮﾟﾉi
-   彡と}   .{つ
-   ≽^•⩊•^≼
-   ≽^-⩊-^≼
-   ///＞︿＜///
-   (>/////< " )
-   𝑴𝒆𝒐𝒘. (•- •マ,
+⠀⠀⠀⠠⠀⠀⠀⠀⠀⠀⠠⠀⠠⠀⠀⠄⠀⢤⡿⢸⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠄⠀⠠⠀⠠⠀⠀⠄⠀⠄
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣾⠃⠈⢃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡴⠃⠀⠀⠀
+⠀⠀⠀⢀⠀⠀⠀⠀⡀⠀⢀⠀⢀⠀⠀⣀⣾⠏⠀⠀⢸⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⠀⣀⣴⠟⠀⠀⡀⠀⠀
+⠄⠀⠀⠀⠠⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣿⡟⠀⡀⠀⢰⠀⠀⠄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠠⠀⠀⠀⣠⣾⣿⠁⠀⠰⠀⠀⠀⠀
+⠀⠀⠀⠈⠀⠀⠀⠀⠁⠀⠀⠀⠈⢀⣾⣿⠇⡔⢳⣀⣸⣀⡀⠀⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣴⣿⡿⠋⠀⠀⠀⠠⠀⠀⠀⠀
+⡀⠀⠀⠀⢀⠀⠀⠀⠀⠀⠀⠀⢐⣿⣿⣿⡼⠀⠀⠀⠈⢹⠃⡀⠀⢀⠀⢀⠀⠀⡀⠀⡀⣠⣶⣿⡿⠋⣀⣠⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⣿⢿⡏⠀⠀⠀⠀⠀⠀⠙⠦⠤⠤⠤⢤⣴⣆⠀⢠⣾⣟⣿⣿⠗⠉⠰⠥⠄⣠⠀⠀⠀⠀⠀⠀
+⠁⠀⠀⠀⠈⠀⠀⠀⠀⠀⠀⣸⣿⣿⣾⠇⠀⠀⠀⠀⠀⣤⠼⠃⠀⠀⠀⠀⠉⠢⡙⠻⢿⣿⡿⠃⠀⠀⠀⠀⠛⢏⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⠿⠋⡿⠿⠀⠀⣠⣤⡤⠊⠁⠀⠀⠀⠀⠀⠀⠀⠀⠈⢦⡀⠙⠲⣄⠀⠀⠀⠀⠀⣈⣳⠆⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⢀⡼⠋⠀⠀⠀⠀⠀⢀⡟⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢳⡀⠀⠈⠳⡄⠀⠀⢿⠃⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⢠⠟⠀⠀⠀⠀⠀⠀⢀⠎⠀⠀⠀⠀⠀⠀⢠⡾⠀⠀⡆⠀⠀⠀⠀⠀⣷⡀⠀⠀⠘⢦⢤⣼⡆⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⢠⠏⠀⠀⠀⠀⠀⠀⠀⡜⠀⠀⠀⠀⠀⠀⢠⠏⣇⠀⠀⡄⠀⠀⠀⠀⠀⢹⢳⠀⠀⠀⠈⢧⠁⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⡞⠀⠀⠀⠀⠀⠀⢀⢾⠁⠀⠀⠀⠀⠀⣰⣇⣀⣹⡀⢰⠁⠀⠀⠀⠀⣀⣼⣨⣇⠀⠀⠀⣸⣿⣀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⢀⡇⠀⠀⠀⠀⢀⡴⠋⠎⠀⠀⠀⠀⠀⢠⠃⠀⠀⢸⠀⢸⠀⠀⠀⠀⠀⢠⠇⠀⠸⡄⠀⠸⣿⣿⣿⡆⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⢸⡇⠀⠀⢀⡤⠊⠀⠀⠀⠀⠀⠀⠀⢠⠇⠀⠀⠀⠀⣇⡆⠀⠀⠀⠀⢀⡎⠀⠀⠀⢳⠀⠀⠈⢿⣿⡁⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠈⣇⣠⣔⣁⠤⠔⠒⠉⣷⠀⠀⠀⢠⠏⣀⣀⣀⣀⡀⢹⠇⠀⠀⠀⢀⡞⢀⣠⣤⣶⣬⣇⠀⠀⡼⢷⣷⡀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⢯⠉⠁⠀⠀⠀⠀⠆⠹⡆⠀⢠⣿⣾⢿⣿⣿⣿⡿⣿⠄⠀⠀⣠⡾⠡⣿⣿⣿⡍⠙⣿⠁⢀⣿⡆⠀⠙⣄⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠸⡄⠀⠀⠀⠀⢸⠀⠀⠹⡀⣼⡏⠁⣸⣿⣿⢿⡷⡇⠀⣠⠞⢹⠃⠀⡿⡟⢿⠃⠀⡟⡆⢸⠀⠑⠢⠤⠼⠆⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⣧⠀⠀⠀⠀⢸⠀⠀⠀⠳⡇⢳⠀⢻⣄⠀⢰⢣⡧⠞⠀⠀⠀⠀⠀⢿⣀⡼⠀⢰⠇⠹⢻⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⢰⠛⠀⠀⠀⠀⢸⡆⠀⠀⠀⠉⠀⢧⠀⢙⠛⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⢁⢠⣾⡀⠀⢸⠀⠀⣶⡿⣿⠀⠀⠀
+⠀⠀⠀⠀⠀⢀⡎⠀⢠⠀⠀⠀⠀⡇⠀⠀⠀⠀⢲⣄⣿⡌⠦⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠸⡀⣿⠃⠀⢸⠀⠀⢸⠟⠛⠀⠀⠀
+⠀⠀⠀⠀⢀⠞⢀⣠⠃⠀⠀⠀⡔⢻⢸⡀⠀⠀⠈⡇⠙⠓⠀⠀⠀⠀⠀⠀⠀⠀⠄⠀⠀⠀⠀⣠⠟⠀⠀⢸⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⢀⡴⠗⠚⠉⢸⠀⠀⠀⢠⡇⠀⠟⢣⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⡞⠉⠀⠀⠀⣸⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠸⡄⠀⠀⡸⠹⡄⠀⢈⣇⠀⠀⣧⠀⠀⠘⢷⣶⣤⣄⣀⣀⣀⡤⠔⠋⢧⡿⡀⠀⠀⠀⡟⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⢣⠀⠀⡇⠀⢙⣶⣿⣿⡆⠀⣿⢦⡀⠀⠀⢹⣿⣦⣀⣩⠟⠀⠀⠀⠈⠁⢣⠀⠀⢰⡇⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠳⠞⢣⡴⠋⠀⢿⣿⣿⡄⣟⣶⡻⣦⣀⢀⣿⣻⣿⣿⣄⡀⠀⠀⠀⠀⠈⢆⢀⡾⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ```
 
 W-Welcome to **scokura-theme** (scove + sakura)!! 🌸 It's a super-duper cute and aesthetic Japanese Sakura terminal setup for your shell! (>/////<) It has a dynamic random catgirl ASCII logo generator, a custom folder hierarchy visualizer, and a soft pastel color scheme! It works seamlessly on **Windows** (PowerShell, CMD, Git Bash) and **Arch Linux** (Bash, Zsh)! 𝑴𝒆𝒐𝒘. (•- •マ
@@ -23,23 +39,28 @@ W-Welcome to **scokura-theme** (scove + sakura)!! 🌸 It's a super-duper cute a
 ---
 
 ## ✨ Features
-*   🌸 **Sakura Pastel Color Scheme:** A very comfy-womfy custom palette featuring dark cherry/lavender backgrounds with soft pink, lavender, and white accents!
-*   🐾 **Dynamic Catgirl ASCII Art:** Automatically picks one of 5 different cute catgirl ASCII logos every time you open your terminal! ≽^•⩊•^≼
-*   ⛩️ **`lt` (List-Tree) Command:** A custom directory visualizer using standard Japanese Zenkaku symbols (`☖` for folders, `⛩️` for git root, `✿` for configs) ensuring 100% font rendering support!
-*   💎 **Glassmorphic Acrylic Transparency:** Styled with a subtle 15% opacity Sakura vector branch background!
+
+- 🌸 **Sakura Pastel Color Scheme:** A very comfy-womfy custom palette featuring dark cherry/lavender backgrounds with soft pink, lavender, and white accents!
+- 🐾 **Dynamic Catgirl ASCII Art:** Automatically picks one of 5 different cute catgirl ASCII logos every time you open your terminal! ≽^•⩊•^≼
+- ⛩️ **`lt` (List-Tree) Command:** A custom directory visualizer using standard Japanese Zenkaku symbols (`☖` for folders, `⛩️` for git root, `✿` for configs) ensuring 100% font rendering support!
+- 💎 **Glassmorphic Acrylic Transparency:** Styled with a subtle 15% opacity Sakura vector branch background!
 
 ---
 
 ## 🚀 Installation
 
 ### 💻 Windows Setup (PowerShell, CMD, Git Bash)
+
 Open a PowerShell terminal and run:
+
 ```powershell
 Set-ExecutionPolicy Bypass -Scope Process -Force; .\install.ps1
 ```
 
 ### ❄️ Arch Linux Setup (Bash, Zsh)
+
 Make the installer script executable and run it:
+
 ```bash
 chmod +x ./install.sh
 ./install.sh
@@ -50,22 +71,29 @@ chmod +x ./install.sh
 ## 🛠️ Manual Settings (For Best Aesthetics)
 
 ### 🔤 Font Configuration
-The theme relies on combining **KaoriGel** (for cute text) and **FiraCode Nerd Font** (for icons/fallback). 
+
+The theme relies on combining **KaoriGel** (for cute text) and **FiraCode Nerd Font** (for icons/fallback).
 
 #### 🗔 Windows Terminal:
+
 Open Terminal Settings (`Ctrl + ,`) -> **Defaults** -> **Appearance**, and set the **Font face** to:
+
 ```text
 KaoriGel, FiraCode Nerd Font
 ```
 
 #### 💻 VS Code:
+
 Open Settings (`Ctrl + ,`), search for `Terminal Integrated Font Family`, and set it to:
+
 ```json
 "terminal.integrated.fontFamily": "KaoriGel, 'FiraCode Nerd Font'"
 ```
 
 #### 🐱 Kitty (Linux):
+
 Add this to your `~/.config/kitty/kitty.conf`:
+
 ```conf
 font_family      KaoriGel
 bold_font        KaoriGelBold
@@ -78,10 +106,13 @@ symbol_map U+E0A0-U+E0A3,U+E0C0-U+E0C7,U+F000-U+F2E0 FiraCode Nerd Font
 ## 📂 How to Use
 
 ### 🐾 Random Logo
+
 Simply open a new tab or terminal window! A different catgirl ASCII art will load next to your system information on each start.
 
 ### ⛩️ `lt` Directory Tree
+
 Type **`lt`** to visualize your current folder hierarchy. You can also specify folder paths and depths:
+
 ```powershell
 lt -Path .\src -Depth 1
 ```
@@ -91,13 +122,17 @@ lt -Path .\src -Depth 1
 If you ever want to remove `scokura-theme` and restore everything back to your default system settings, you can run the uninstaller script:
 
 ### 💻 Windows:
+
 Open a PowerShell terminal inside the repository and run:
+
 ```powershell
 .\uninstall.ps1
 ```
 
 ### ❄️ Arch Linux:
+
 Make the uninstaller script executable and run it:
+
 ```bash
 chmod +x ./uninstall.sh
 ./uninstall.sh
@@ -105,5 +140,4 @@ chmod +x ./uninstall.sh
 
 ---
 
-*Co-created with love by scove & Antigravity (Advanced Agentic Coding at Google DeepMind)* 🌸✨
-
+_Co-created with love by scove & Antigravity (Advanced Agentic Coding at Google DeepMind)_ 🌸✨
