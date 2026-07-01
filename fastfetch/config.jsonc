@@ -29,6 +29,10 @@
       "key": "CPU"
     },
     {
+      "type": "gpu",
+      "key": "GPU"
+    },
+    {
       "type": "memory",
       "key": "Memory"
     },
