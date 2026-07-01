@@ -182,25 +182,28 @@ if (Get-Command fzf -ErrorAction SilentlyContinue) {
     Invoke-Expression (& { fzf --powershell | Out-String })
 }
 
-# PSReadLine Options
-$psReadLineOptions = @{
-    Colors = @{
-        Command   = '#87CEEB'
-        Parameter = '#98FB98'
-        Operator  = '#FFB6C1'
-        Variable  = '#DDA0DD'
-        String    = '#FFDAB9'
-        Number    = '#B0E0E6'
-        Type      = '#F0E68C'
-        Comment   = '#D3D3D3'
-        Keyword   = '#8367c7'
-        Error     = '#FF6347'
+try {
+    # PSReadLine Options
+    $psReadLineOptions = @{
+        Colors = @{
+            Command   = '#87CEEB'
+            Parameter = '#98FB98'
+            Operator  = '#FFB6C1'
+            Variable  = '#DDA0DD'
+            String    = '#FFDAB9'
+            Number    = '#B0E0E6'
+            Type      = '#F0E68C'
+            Comment   = '#D3D3D3'
+            Keyword   = '#8367c7'
+            Error     = '#FF6347'
+        }
     }
-}
-if ($PSVersionTable.PSVersion.Major -ge 7) {
-    $psReadLineOptions['PredictionViewStyle'] = 'ListView'
-}
-Set-PSReadLineOption @psReadLineOptions
+    if ($PSVersionTable.PSVersion.Major -ge 7) {
+        $psReadLineOptions['PredictionViewStyle'] = 'ListView'
+    }
+    Set-PSReadLineOption @psReadLineOptions
+} catch {}
+
 
 # Run Fastfetch & Init OMP
 try { Clear-Host } catch {}
