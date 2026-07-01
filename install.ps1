@@ -21,6 +21,23 @@ if (-not (Get-Command fastfetch -ErrorAction SilentlyContinue)) {
     Write-Host "Fastfetch is already installed." -ForegroundColor Green
 }
 
+# Install Zoxide via Winget
+if (-not (Get-Command zoxide -ErrorAction SilentlyContinue)) {
+    Write-Host "Installing Zoxide..." -ForegroundColor Cyan
+    winget install ajeetdsouza.zoxide -s winget --accept-source-agreements --accept-package-agreements | Out-Null
+} else {
+    Write-Host "Zoxide is already installed." -ForegroundColor Green
+}
+
+# Install Fzf via Winget
+if (-not (Get-Command fzf -ErrorAction SilentlyContinue)) {
+    Write-Host "Installing Fzf..." -ForegroundColor Cyan
+    winget install junegunn.fzf -s winget --accept-source-agreements --accept-package-agreements | Out-Null
+} else {
+    Write-Host "Fzf is already installed." -ForegroundColor Green
+}
+
+
 # 3. Create Fastfetch Config Directory
 $fastfetchDir = Join-Path $env:USERPROFILE ".config\fastfetch"
 $artDir = Join-Path $fastfetchDir "art"
@@ -138,6 +155,33 @@ function Show-Hierarchy {
 }
 Set-Alias -Name lt -Value Show-Hierarchy -Force
 
+# Custom Git & Utility Shortcuts
+function Git-AddCommit {
+    param([string]$Message = "cute commit 🌸")
+    git add .
+    git commit -m $Message
+}
+Set-Alias -Name gac -Value Git-AddCommit -Force
+function Git-Push { git push }
+Set-Alias -Name gp -Value Git-Push -Force
+function Git-Status { git status }
+Set-Alias -Name gs -Value Git-Status -Force
+function Git-Log { git log -n 10 --oneline }
+Set-Alias -Name gl -Value Git-Log -Force
+
+function Get-Weather {
+    curl.exe -s "wttr.in?m"
+}
+Set-Alias -Name weather -Value Get-Weather -Force
+
+# Initialize zoxide and fzf
+if (Get-Command zoxide -ErrorAction SilentlyContinue) {
+    Invoke-Expression (& { zoxide init powershell | Out-String })
+}
+if (Get-Command fzf -ErrorAction SilentlyContinue) {
+    Invoke-Expression (& { fzf --powershell | Out-String })
+}
+
 # PSReadLine Options
 $psReadLineOptions = @{
     Colors = @{
@@ -186,6 +230,18 @@ if (Get-Command fastfetch -ErrorAction SilentlyContinue) {
 if (Get-Command oh-my-posh -ErrorAction SilentlyContinue) {
     Invoke-Expression (& { (oh-my-posh init pwsh --config $poshTheme | Out-String) })
 }
+
+# Dynamic Random Greetings
+$greetings = @(
+    "おかえり、scoveちゃん！今日も頑張ろうね！ 🌸",
+    "Hello scove-chan! Have a wonderful day of coding! ✧( ☌ - ☌ )",
+    "Nya~ Welcome back! You are doing amazing! 🐾",
+    "Keep coding, keep shining! (◕‿◕✿)",
+    "🌸 Cherry blossoms are blooming, and so is your code! ⛩️",
+    "Ganbare! You've got this! ( •̀ 🐳 •́ )"
+)
+$randomGreeting = $greetings | Get-Random
+Write-Host "`n$randomGreeting`n" -ForegroundColor Magenta
 '@
 
 foreach ($p in $profilePaths) {

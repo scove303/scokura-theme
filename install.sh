@@ -7,8 +7,8 @@ set -e
 echo -e "\e[35m🌸 Starting scokura-theme installation for Arch Linux...\e[0m"
 
 # 1. Install packages via pacman
-echo -e "\e[36mInstalling required packages (oh-my-posh, fastfetch, ttf-fira-code-nerd)...\e[0m"
-sudo pacman -S --needed --noconfirm oh-my-posh fastfetch ttf-fira-code-nerd
+echo -e "\e[36mInstalling required packages (oh-my-posh, fastfetch, ttf-fira-code-nerd, zoxide, fzf)...\e[0m"
+sudo pacman -S --needed --noconfirm oh-my-posh fastfetch ttf-fira-code-nerd zoxide fzf
 
 # 2. Install custom fonts (KaoriGel & CatgirlSystemFont)
 echo -e "\e[36mInstalling custom fonts...\e[0m"
@@ -71,7 +71,36 @@ fi
 if command -v fastfetch &> /dev/null; then
     fastfetch
 fi
-# SCOKURA-THEME END
+
+# Dynamic Random Greetings
+greetings=(
+    "おかえり、scoveちゃん！今日も頑張ろうね！ 🌸"
+    "Hello scove-chan! Have a wonderful day of coding! ✧( ☌ - ☌ )"
+    "Nya~ Welcome back! You are doing amazing! 🐾"
+    "Keep coding, keep shining! (◕‿◕✿)"
+    "🌸 Cherry blossoms are blooming, and so is your code! ⛩️"
+    "Ganbare! You've got this! ( •̀ 🐳 •́ )"
+)
+random_greeting=${greetings[$RANDOM % ${#greetings[@]}]}
+echo -e "\n\e[35m$random_greeting\e[0m\n"
+
+# Custom Git & Utility Shortcuts
+gac() {
+    git add .
+    git commit -m "${1:-cute commit 🌸}"
+}
+alias gp="git push"
+alias gs="git status"
+alias gl="git log -n 10 --oneline"
+alias weather="curl -s wttr.in?m"
+
+# Initialize zoxide and fzf
+if command -v zoxide &> /dev/null; then
+    eval "$(zoxide init bash)"
+fi
+if command -v fzf &> /dev/null; then
+    eval "$(fzf --bash)"
+fi
 EOF
         
         if [ "$shell_name" == "bash" ]; then
@@ -79,6 +108,8 @@ EOF
         elif [ "$shell_name" == "zsh" ]; then
             echo 'eval "$(oh-my-posh init zsh --config '\''$HOME/.config/oh-my-posh/scokura.omp.json'\'')"' >> "$rc_file"
         fi
+        
+        echo "# SCOKURA-THEME END" >> "$rc_file"
         
         echo -e "\e[32mSuccessfully configured $shell_name!\e[0m"
     fi
