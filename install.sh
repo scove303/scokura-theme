@@ -1,0 +1,76 @@
+#!/bin/bash
+# scokura-theme installer for Arch Linux
+# Co-created by scove & Antigravity
+
+set -e
+
+echo -e "\e[35m🌸 Starting scokura-theme installation for Arch Linux...\e[0m"
+
+# 1. Install packages via pacman
+echo -e "\e[36mInstalling required packages (oh-my-posh, fastfetch, ttf-fira-code-nerd)...\e[0m"
+sudo pacman -S --needed --noconfirm oh-my-posh fastfetch ttf-fira-code-nerd
+
+# 2. Install custom fonts (KaoriGel & CatgirlSystemFont)
+echo -e "\e[36mInstalling custom fonts...\e[0m"
+FONT_DIR="$HOME/.local/share/fonts/scokura"
+mkdir -p "$FONT_DIR"
+cp ./fonts/*.ttf "$FONT_DIR/"
+fc-cache -fv
+
+# 3. Create Fastfetch Config Directory
+echo -e "\e[36mCopying fastfetch configuration...\e[0m"
+FF_DIR="$HOME/.config/fastfetch"
+mkdir -p "$FF_DIR/art"
+cp ./fastfetch/config.jsonc "$FF_DIR/"
+cp ./fastfetch/art/*.txt "$FF_DIR/art/"
+cp ./fastfetch/art/catgirl1.txt "$FF_DIR/catgirl.txt"
+
+# 4. Copy OMP Config
+echo -e "\e[36mCopying Oh My Posh configuration...\e[0m"
+OMP_DIR="$HOME/.config/oh-my-posh"
+mkdir -p "$OMP_DIR"
+cp ./scokura.omp.json "$OMP_DIR/"
+
+# 5. Helper function to append shell configurations
+configure_shell() {
+    local rc_file="$1"
+    local shell_name="$2"
+    
+    if [ -f "$rc_file" ]; then
+        echo -e "\e[36mConfiguring $shell_name ($rc_file)...\e[0m"
+        
+        # Remove old configs if they exist
+        sed -i '/# SCOKURA-THEME START/,/# SCOKURA-THEME END/d' "$rc_file"
+        
+        cat << 'EOF' >> "$rc_file"
+# SCOKURA-THEME START
+clear
+art_dir="$HOME/.config/fastfetch/art"
+if [ -d "$art_dir" ]; then
+    files=("$art_dir"/*.txt)
+    if [ ${#files[@]} -gt 0 ]; then
+        random_file="${files[RANDOM % ${#files[@]}]}"
+        cp "$random_file" "$HOME/.config/fastfetch/catgirl.txt"
+    fi
+fi
+if command -v fastfetch &> /dev/null; then
+    fastfetch
+fi
+# SCOKURA-THEME END
+EOF
+        
+        if [ "$shell_name" == "bash" ]; then
+            echo 'eval "$(oh-my-posh init bash --config '\''$HOME/.config/oh-my-posh/scokura.omp.json'\'')"' >> "$rc_file"
+        elif [ "$shell_name" == "zsh" ]; then
+            echo 'eval "$(oh-my-posh init zsh --config '\''$HOME/.config/oh-my-posh/scokura.omp.json'\'')"' >> "$rc_file"
+        fi
+        
+        echo -e "\e[32mSuccessfully configured $shell_name!\e[0m"
+    fi
+}
+
+configure_shell "$HOME/.bashrc" "bash"
+configure_shell "$HOME/.zshrc" "zsh"
+
+echo -e "\e[35m🌸 scokura-theme installed successfully!\e[0m"
+echo -e "\e[33m👉 Make sure to configure your terminal emulator (e.g. Kitty, Alacritty) to use 'KaoriGel, FiraCode Nerd Font' as the font family!\e[0m"

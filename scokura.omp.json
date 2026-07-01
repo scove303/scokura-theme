@@ -1,0 +1,76 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "segments": [
+        {
+          "type": "session",
+          "style": "diamond",
+          "leading_diamond": "\ue0b6",
+          "trailing_diamond": "\ue0b4",
+          "foreground": "#2E303F",
+          "background": "#FFB7C5",
+          "template": "\u273f {{ .UserName }}ちゃん "
+        },
+        {
+          "type": "path",
+          "style": "diamond",
+          "leading_diamond": " \ue0b6",
+          "trailing_diamond": "\ue0b4",
+          "foreground": "#2E303F",
+          "background": "#E8D7F1",
+          "properties": {
+            "style": "mixed"
+          },
+          "template": "\uf07c {{ .Path }} "
+        },
+        {
+          "type": "git",
+          "style": "diamond",
+          "leading_diamond": " \ue0b6",
+          "trailing_diamond": "\ue0b4",
+          "foreground": "#2E303F",
+          "background": "#D6E4FF",
+          "properties": {
+            "fetch_status": true
+          },
+          "template": "\uf126 {{ .HEAD }}{{ if or (.Working.Changed) (.Staging.Changed) }}*{{ end }} "
+        },
+        {
+          "type": "executiontime",
+          "style": "diamond",
+          "leading_diamond": " \ue0b6",
+          "trailing_diamond": "\ue0b4",
+          "foreground": "#2E303F",
+          "background": "#FFF5EB",
+          "properties": {
+            "threshold": 500
+          },
+          "template": "\uf017 {{ .FormattedMs }} "
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "type": "text",
+          "style": "plain",
+          "foreground": "#FFB7C5",
+          "template": "\u273f ❯ "
+        }
+      ]
+    }
+  ],
+  "transient_prompt": {
+    "foreground": "#FFB7C5",
+    "background": "transparent",
+    "template": "\u273f ❯ "
+  },
+  "final_space": true,
+  "version": 2
+}

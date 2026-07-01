@@ -1,0 +1,64 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "source": "~/.config/fastfetch/catgirl.txt",
+    "padding": {
+      "right": 4
+    }
+  },
+  "display": {
+    "separator": " 🌸 "
+  },
+  "modules": [
+    {
+      "type": "title",
+      "key": "User",
+      "color": "magenta"
+    },
+    "separator",
+    {
+      "type": "os",
+      "key": "OS"
+    },
+    {
+      "type": "kernel",
+      "key": "Kernel"
+    },
+    {
+      "type": "theme",
+      "key": "Theme"
+    },
+    {
+      "type": "cursor",
+      "key": "Cursor"
+    },
+    {
+      "type": "cpu",
+      "key": "CPU"
+    },
+    {
+      "type": "gpu",
+      "key": "GPU"
+    },
+    {
+      "type": "memory",
+      "key": "Memory"
+    },
+    {
+      "type": "swap",
+      "key": "Swap"
+    },
+    {
+      "type": "disk",
+      "key": "Disk"
+    },
+    {
+      "type": "localip",
+      "key": "Local IP"
+    },
+    {
+      "type": "battery",
+      "key": "Battery"
+    }
+  ]
+}

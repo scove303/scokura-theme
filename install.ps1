@@ -1,0 +1,336 @@
+# scokura-theme installer for Windows
+# Co-created by scove & Antigravity
+
+$ErrorActionPreference = "Stop"
+
+Write-Host "🌸 Starting scokura-theme installation..." -ForegroundColor Magenta
+
+# 1. Install Oh My Posh via Winget
+if (-not (Get-Command oh-my-posh -ErrorAction SilentlyContinue)) {
+    Write-Host "Installing Oh My Posh..." -ForegroundColor Cyan
+    winget install JanDeDobbeleer.OhMyPosh -s winget --accept-source-agreements --accept-package-agreements | Out-Null
+} else {
+    Write-Host "Oh My Posh is already installed." -ForegroundColor Green
+}
+
+# 2. Install Fastfetch via Winget
+if (-not (Get-Command fastfetch -ErrorAction SilentlyContinue)) {
+    Write-Host "Installing Fastfetch..." -ForegroundColor Cyan
+    winget install Fastfetch-cli.Fastfetch -s winget --accept-source-agreements --accept-package-agreements | Out-Null
+} else {
+    Write-Host "Fastfetch is already installed." -ForegroundColor Green
+}
+
+# 3. Create Fastfetch Config Directory
+$fastfetchDir = Join-Path $env:USERPROFILE ".config\fastfetch"
+$artDir = Join-Path $fastfetchDir "art"
+if (-not (Test-Path $artDir)) {
+    New-Item -Path $artDir -ItemType Directory -Force | Out-Null
+}
+
+# 4. Copy Configs & Art Files
+Write-Host "Copying theme configurations and ASCII art..." -ForegroundColor Cyan
+$repoPath = $PSScriptRoot
+Copy-Item -Path (Join-Path $repoPath "fastfetch\config.jsonc") -Destination $fastfetchDir -Force
+Copy-Item -Path (Join-Path $repoPath "fastfetch\art\*.txt") -Destination $artDir -Force
+
+# Create initial catgirl.txt
+Copy-Item -Path (Join-Path $artDir "catgirl1.txt") -Destination (Join-Path $fastfetchDir "catgirl.txt") -Force
+
+# Copy OMP config and background to PowerShell directory
+$psDocDir = Join-Path [Environment]::GetFolderPath("MyDocuments") "PowerShell"
+if (-not (Test-Path $psDocDir)) {
+    New-Item -Path $psDocDir -ItemType Directory -Force | Out-Null
+}
+Copy-Item -Path (Join-Path $repoPath "scokura.omp.json") -Destination $psDocDir -Force
+Copy-Item -Path (Join-Path $repoPath "sakura_bg.jpg") -Destination $psDocDir -Force
+
+# 5. Configure PowerShell Profiles
+$profilePaths = @(
+    (Join-Path [Environment]::GetFolderPath("MyDocuments") "PowerShell\Microsoft.PowerShell_profile.ps1"),
+    (Join-Path [Environment]::GetFolderPath("MyDocuments") "WindowsPowerShell\Microsoft.PowerShell_profile.ps1")
+)
+
+$profileScript = @'
+[Console]::InputEncoding = [System.Text.Encoding]::UTF8
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+
+$poshTheme = Join-Path [Environment]::GetFolderPath("MyDocuments") "PowerShell\scokura.omp.json"
+
+# Cute Japanese-style Hierarchy Visualizer (List Tree)
+function Get-HierarchyVisualizer {
+    param(
+        [string]$Path = ".",
+        [int]$MaxDepth = 2,
+        [string]$Indent = ""
+    )
+    if ($MaxDepth -lt 0) { return }
+    $resolvedPath = Resolve-Path $Path
+    $items = Get-ChildItem -Path $resolvedPath -Force -ErrorAction SilentlyContinue | Sort-Object @{Expression={$_.PSIsContainer}; Descending=$true}, @{Expression={$_.Name}; Ascending=$true}
+    if ($null -eq $items) { return }
+    $count = $items.Count
+    for ($i = 0; $i -lt $count; $i++) {
+        $item = $items[$i]
+        if ($item.Name -eq "." -or $item.Name -eq "..") { continue }
+        $isLast = ($i -eq ($count - 1))
+        
+        $c_l = [char]0x2514 # └
+        $c_t = [char]0x251C # ├
+        $c_h = [char]0x2500 # ─
+        $c_v = [char]0x2502 # │
+        
+        $prefix = ""
+        $nextIndent = ""
+        if ($isLast) {
+            $prefix = "$c_l$c_h$c_h "
+            $nextIndent = $Indent + "    "
+        } else {
+            $prefix = "$c_t$c_h$c_h "
+            $nextIndent = $Indent + "$c_v   "
+        }
+        
+        $icon = [char]0xF15B
+        $color = "Cyan"
+        if ($item.PSIsContainer) {
+            if ($item.Name -eq ".git") {
+                $icon = [char]0x26E9
+                $color = "Red"
+            } else {
+                $icon = [char]0xF07C
+                $color = "Magenta"
+            }
+            Write-Host "$Indent$prefix" -NoNewline -ForegroundColor Gray
+            Write-Host "$icon $($item.Name)" -ForegroundColor $color
+            Get-HierarchyVisualizer -Path $item.FullName -MaxDepth ($MaxDepth - 1) -Indent $nextIndent
+        } else {
+            if ($item.Extension -in ".json", ".xml", ".yaml", ".yml", ".config") {
+                $icon = [char]0x273F # ✿ (flower)
+                $color = "Yellow"
+            } elseif ($item.Extension -in ".js", ".ts", ".jsx", ".tsx", ".py", ".cs", ".go", ".html", ".css") {
+                $icon = [char]0xF18C #  (sprout/leaf)
+                $color = "Green"
+            } elseif ($item.Extension -in ".md", ".txt") {
+                $icon = [char]0xF15C #  (doc)
+                $color = "White"
+            }
+            Write-Host "$Indent$prefix" -NoNewline -ForegroundColor Gray
+            Write-Host "$icon $($item.Name)" -ForegroundColor $color
+        }
+    }
+}
+
+function Show-Hierarchy {
+    param(
+        [string]$Path = ".",
+        [int]$Depth = 2
+    )
+    $resolved = Resolve-Path $Path
+    $name = ""
+    if ($resolved.ChildName) { $name = $resolved.ChildName } else { $name = $resolved.Path }
+    $torii = [char]0x26E9
+    Write-Host "$torii  $name" -ForegroundColor Green
+    Get-HierarchyVisualizer -Path $resolved -MaxDepth $Depth
+}
+Set-Alias -Name lt -Value Show-Hierarchy -Force
+
+# PSReadLine Options
+$psReadLineOptions = @{
+    Colors = @{
+        Command   = '#87CEEB'
+        Parameter = '#98FB98'
+        Operator  = '#FFB6C1'
+        Variable  = '#DDA0DD'
+        String    = '#FFDAB9'
+        Number    = '#B0E0E6'
+        Type      = '#F0E68C'
+        Comment   = '#D3D3D3'
+        Keyword   = '#8367c7'
+        Error     = '#FF6347'
+    }
+}
+if ($PSVersionTable.PSVersion.Major -ge 7) {
+    $psReadLineOptions['PredictionViewStyle'] = 'ListView'
+}
+Set-PSReadLineOption @psReadLineOptions
+
+# Run Fastfetch & Init OMP
+try { Clear-Host } catch {}
+$artDir = Join-Path $env:USERPROFILE ".config\fastfetch\art"
+if (Test-Path $artDir) {
+    $artFiles = Get-ChildItem -Path $artDir -Filter *.txt
+    if ($artFiles) {
+        $randomFile = $artFiles | Get-Random
+        Copy-Item -Path $randomFile.FullName -Destination (Join-Path $env:USERPROFILE ".config\fastfetch\catgirl.txt") -Force
+    }
+}
+if (Get-Command fastfetch -ErrorAction SilentlyContinue) {
+    fastfetch
+}
+if (Get-Command oh-my-posh -ErrorAction SilentlyContinue) {
+    Invoke-Expression (& { (oh-my-posh init pwsh --config $poshTheme | Out-String) })
+}
+'@
+
+foreach ($p in $profilePaths) {
+    $parent = Split-Path $p
+    if (-not (Test-Path $parent)) {
+        New-Item -Path $parent -ItemType Directory -Force | Out-Null
+    }
+    Set-Content -Path $p -Value $profileScript -Encoding utf8
+    Write-Host "Configured PowerShell Profile: $p" -ForegroundColor Green
+}
+
+# 6. Configure Git Bash (.bashrc)
+$bashrcPath = Join-Path $env:USERPROFILE ".bashrc"
+$bashProfilePath = Join-Path $env:USERPROFILE ".bash_profile"
+
+$bashrcScript = @"
+export LANG=en_US.UTF-8
+export LC_ALL=en_US.UTF-8
+clear
+art_dir="\$env:USERPROFILE/.config/fastfetch/art"
+if [ -d "\$art_dir" ]; then
+    files=("\$art_dir"/*.txt)
+    if [ \${#files[@]} -gt 0 ]; then
+        random_file="\${files[RANDOM % \${#files[@]}]}"
+        cp "\$random_file" "\$env:USERPROFILE/.config/fastfetch/catgirl.txt"
+    fi
+fi
+if command -v fastfetch &> /dev/null; then
+    fastfetch
+fi
+eval "\$(oh-my-posh init bash --config '\$env:USERPROFILE/Documents/PowerShell/scokura.omp.json')"
+"@
+
+$bashProfileScript = @'
+if [ -f ~/.bashrc ]; then
+    . ~/.bashrc
+fi
+'@
+
+Set-Content -Path $bashrcPath -Value $bashrcScript -Encoding utf8
+Set-Content -Path $bashProfilePath -Value $bashProfileScript -Encoding utf8
+Write-Host "Configured Git Bash profiles." -ForegroundColor Green
+
+# 7. Configure CMD Clink Script
+$clinkScriptDir = Join-Path $env:LOCALAPPDATA "clink"
+if (-not (Test-Path $clinkScriptDir)) {
+    New-Item -Path $clinkScriptDir -ItemType Directory -Force | Out-Null
+}
+$clinkLuaPath = Join-Path $clinkScriptDir "oh-my-posh.lua"
+$clinkScript = @"
+load(io.popen('oh-my-posh init cmd --config "$($env:USERPROFILE.Replace('\', '/'))/Documents/PowerShell/scokura.omp.json"') :read("*a"))()
+
+local handle = io.popen('dir /b "$($env:USERPROFILE.Replace('\', '\\'))\\.config\\fastfetch\\art\\*.txt"')
+local files = {}
+for file in handle:lines() do
+    table.insert(files, file)
+end
+handle:close()
+
+if #files > 0 then
+    math.randomseed(os.time())
+    local random_file = files[math.random(#files)]
+    os.execute('copy /y "$($env:USERPROFILE.Replace('\', '\\'))\\.config\\fastfetch\\art\\' .. random_file .. '" "$($env:USERPROFILE.Replace('\', '\\'))\\.config\\fastfetch\\catgirl.txt" > nul')
+end
+
+os.execute("fastfetch")
+"@
+Set-Content -Path $clinkLuaPath -Value $clinkScript -Encoding utf8
+Write-Host "Configured CMD Clink integration." -ForegroundColor Green
+
+# Install Clink autorun if clink is installed
+$clinkPaths = @(
+    "C:\Program Files (x86)\clink\clink_x64.exe",
+    "C:\Program Files\clink\clink_x64.exe"
+)
+foreach ($c in $clinkPaths) {
+    if (Test-Path $c) {
+        & $c autorun install | Out-Null
+        & $c set clink.logo none | Out-Null
+        Write-Host "CMD Clink autorun registered." -ForegroundColor Green
+        break
+    }
+}
+
+# 8. Configure Windows Terminal settings.json
+$wtSettingsPath = Join-Path $env:LOCALAPPDATA "Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json"
+if (Test-Path $wtSettingsPath) {
+    try {
+        $json = Get-Content $wtSettingsPath -Raw | ConvertFrom-Json
+        
+        $schemeName = "Sakura Pastel"
+        $hasScheme = $false
+        if ($null -eq $json.schemes) { $json.schemes = @() }
+        foreach ($s in $json.schemes) {
+            if ($s.name -eq $schemeName) { $hasScheme = $true; break }
+        }
+        if (-not $hasScheme) {
+            $newScheme = @{
+                name = $schemeName
+                background = "#221A24"
+                foreground = "#FFFFFF"
+                black = "#2A222D"
+                blue = "#C7CEEA"
+                brightBlack = "#4D3F52"
+                brightBlue = "#D8E2DC"
+                brightCyan = "#E2ECE9"
+                brightGreen = "#C7F9CC"
+                brightPurple = "#F3C6F1"
+                brightRed = "#FFB7B2"
+                brightWhite = "#FFFFFF"
+                brightYellow = "#FFDAC1"
+                cyan = "#C5F0F5"
+                green = "#B5EAD7"
+                purple = "#E8D7F1"
+                red = "#FF9AA2"
+                white = "#FFFFFF"
+                yellow = "#E2F0CB"
+            }
+            $json.schemes += $newScheme
+        }
+
+        if ($null -eq $json.profiles) { $json.profiles = @{ defaults = @{} } }
+        if ($null -eq $json.profiles.defaults) { $json.profiles.defaults = @{} }
+        
+        $json.profiles.defaults.colorScheme = $schemeName
+        $json.profiles.defaults.cursorShape = "filledBox"
+        $json.profiles.defaults.font = @{
+            face = "KaoriGel, FiraCode Nerd Font"
+            size = 11
+        }
+        $json.profiles.defaults.opacity = 85
+        $json.profiles.defaults.useAcrylic = $true
+        $json.profiles.defaults.backgroundImage = "$env:USERPROFILE\Documents\PowerShell\sakura_bg.jpg"
+        $json.profiles.defaults.backgroundImageOpacity = 0.15
+        $json.profiles.defaults.backgroundImageStretchMode = "uniformToFill"
+        $json.profiles.defaults.backgroundImageAlignment = "center"
+
+        # Apply CMD chcp & cls launch settings
+        foreach ($p in $json.profiles.list) {
+            if ($p.name -eq "⛩️ Command Prompt" -or $p.name -eq "Command Prompt") {
+                $p.commandline = "%SystemRoot%\System32\cmd.exe /k chcp 65001 && cls"
+                $p.name = "⛩️ Command Prompt"
+            }
+            elseif ($p.name -eq "🌸 Windows PowerShell" -or $p.name -eq "Windows PowerShell") {
+                $p.commandline = "%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe -NoLogo"
+                $p.name = "🌸 Windows PowerShell"
+            }
+            elseif ($p.name -eq "🎋 PowerShell Core" -or $p.name -eq "PowerShell") {
+                $p.commandline = "pwsh.exe -NoLogo"
+                $p.name = "🎋 PowerShell Core"
+            }
+        }
+
+        $json | ConvertTo-Json -Depth 100 | Set-Content $wtSettingsPath -Encoding utf8
+        Write-Host "Windows Terminal settings configured successfully!" -ForegroundColor Green
+    } catch {
+        Write-Warning "Could not configure Windows Terminal settings automatically: $_"
+    }
+}
+
+# 9. Set Execution Policy
+Set-ExecutionPolicy RemoteSigned -Scope CurrentUser -Force
+
+Write-Host "🌸 scokura-theme installed successfully!" -ForegroundColor Green
+Write-Host "👉 Please make sure the 'KaoriGel' and 'FiraCode Nerd Font' fonts are installed 'for all users' on Windows!" -ForegroundColor Yellow
