@@ -47,8 +47,10 @@ W-Welcome to **scokura-theme** (scove + sakura)!! 🌸 It's a super-duper cute a
 - 🎨 **Sakura Window Theme:** Styles your Windows Terminal tabs and title bar with rounded borders and a matching cherry-lavender pastel theme!
 - 🌲 **`cbonsai` Animation:** A custom Python script that grows a beautiful animated Japanese Bonsai tree with blooming cherry blossoms live on your terminal!
 - 🧬 **`matrix` Screensaver:** A gorgeous cascading Matrix code rain screensaver custom-colored in soft Sakura pink!
+- 🌸 **`cbontrix` Dynamic Fusion:** An overlay animation script combining both `cbonsai` and the pink `matrix` rain together in a layered console buffer!
 - 📊 **`btop` Dashboard:** Custom-themed system monitor showing CPU, GPU, memory, disks, and network graphs in beautiful Sakura colors with transparent backgrounds!
 - 🎐 **Zen `clear`:** Wiping your terminal now prints a small Japanese Torii gate `⛩️` and a Zen message instead of leaving you in a blank screen!
+- 🚀 **`Register-App` utility:** An interactive function to search for executables on your system and create instant global alias shortcuts (e.g. `Osu`, `Lazer`)!
 
 ---
 
@@ -130,6 +132,16 @@ Type **`matrix`** to run a screensaver of code rain in custom Sakura Pink. Press
 
 ### 📊 `btop` Monitor
 Type **`btop`** to launch a full-featured, mouse-interactive dashboard system monitor customized in Sakura colors!
+
+### 🌸 `cbontrix` Dynamic Fusion
+Type **`cbontrix`** to grow the animated Sakura tree in the foreground while the Sakura Pink Matrix code rain cascades behind it in the background! Press **`Ctrl + C`** to stop it.
+
+### 🚀 `Register-App` utility
+Type **`Register-App`** in PowerShell to bind any application executable to a quick terminal keyword (e.g. `Osu`, `Lazer`):
+1. Enter the keyword you want to use.
+2. The utility will automatically search your program directories for matching `.exe` files.
+3. Choose the executable from the numbered list.
+4. Now, simply type the name (e.g., `Osu`) in your terminal to launch the app!
 
 ### 🎐 Zen `clear`
 Type **`clear`** or **`c`** to wipe your terminal. Instead of a blank screen, it will clear and print a custom Torii gate `⛩️` and a Zen greeting!

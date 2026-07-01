@@ -29,9 +29,12 @@ foreach ($p in $profilePaths) {
 $psDocDir = Join-Path [Environment]::GetFolderPath("MyDocuments") "PowerShell"
 Remove-Item -Path (Join-Path $psDocDir "oh-my-posh-cache.ps1") -ErrorAction SilentlyContinue
 Remove-Item -Path (Join-Path $psDocDir "zoxide-cache.ps1") -ErrorAction SilentlyContinue
+Remove-Item -Path (Join-Path $psDocDir "fzf-cache.ps1") -ErrorAction SilentlyContinue
 Remove-Item -Path (Join-Path $psDocDir "scokura.omp.json") -ErrorAction SilentlyContinue
 Remove-Item -Path (Join-Path $psDocDir "cbonsai.py") -ErrorAction SilentlyContinue
 Remove-Item -Path (Join-Path $psDocDir "matrix.py") -ErrorAction SilentlyContinue
+Remove-Item -Path (Join-Path $psDocDir "cbontrix.py") -ErrorAction SilentlyContinue
+Remove-Item -Path (Join-Path $psDocDir "custom_apps.ps1") -ErrorAction SilentlyContinue
 Remove-Item -Path (Join-Path $psDocDir "sakura_bg.jpg") -ErrorAction SilentlyContinue
 if (Test-Path (Join-Path $psDocDir "backgrounds")) {
     Remove-Item -Path (Join-Path $psDocDir "backgrounds") -Recurse -Force -ErrorAction SilentlyContinue

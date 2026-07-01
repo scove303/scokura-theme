@@ -184,9 +184,131 @@ function Get-Weather {
 }
 Set-Alias -Name weather -Value Get-Weather -Force
 
-# Initialize fzf (zoxide is initialized via cache script later to optimize speed)
-if (Get-Command fzf -ErrorAction SilentlyContinue) {
-    Invoke-Expression (& { fzf --powershell 2>$null | Out-String })
+function Clear-ZenHost {
+    Clear-Host
+    $gate = [char]0x26E9
+    Write-Host "`n  $gate  Cherry blossoms are blooming... 🌸`n" -ForegroundColor Magenta
+}
+try { Set-Alias -Name c -Value Clear-ZenHost -Force -ErrorAction SilentlyContinue } catch {}
+try { Set-Alias -Name clear -Value Clear-ZenHost -Force -ErrorAction SilentlyContinue } catch {}
+
+function Start-Btop {
+    $btopExe = Join-Path $env:LOCALAPPDATA "Microsoft\WinGet\Packages\aristocratos.btop4win_Microsoft.Winget.Source_8wekyb3d8bbwe\btop4win\btop4win.exe"
+    if (Test-Path $btopExe) {
+        & $btopExe $args
+    } elseif (Get-Command btop4win -ErrorAction SilentlyContinue) {
+        btop4win $args
+    } elseif (Get-Command btop -ErrorAction SilentlyContinue) {
+        btop $args
+    } else {
+        Write-Warning "btop4win executable not found."
+    }
+}
+try { Set-Alias -Name btop -Value Start-Btop -Force } catch {}
+
+function Start-Bonsai {
+    $script = Join-Path ([Environment]::GetFolderPath("MyDocuments")) "PowerShell\cbonsai.py"
+    if (Test-Path $script) {
+        python $script
+    } else {
+        Write-Warning "cbonsai.py not found."
+    }
+}
+Set-Alias -Name cbonsai -Value Start-Bonsai -Force
+
+function Start-Matrix {
+    $script = Join-Path ([Environment]::GetFolderPath("MyDocuments")) "PowerShell\matrix.py"
+    if (Test-Path $script) {
+        python $script
+    } else {
+        Write-Warning "matrix.py not found."
+    }
+}
+Set-Alias -Name matrix -Value Start-Matrix -Force
+
+function Start-Bontrix {
+    $script = Join-Path ([Environment]::GetFolderPath("MyDocuments")) "PowerShell\cbontrix.py"
+    if (Test-Path $script) {
+        python $script
+    } else {
+        Write-Warning "cbontrix.py not found."
+    }
+}
+Set-Alias -Name cbontrix -Value Start-Bontrix -Force
+
+# Custom App Starter Generator
+function Register-App {
+    $appName = Read-Host "Enter the alias name for the app (e.g., Osu, Lazer)"
+    if ([string]::IsNullOrWhiteSpace($appName)) {
+        Write-Host "App name cannot be empty." -ForegroundColor Red
+        return
+    }
+
+    Write-Host "Searching for executables matching '$appName'..." -ForegroundColor Cyan
+    $searchPaths = @(
+        $env:USERPROFILE,
+        "C:\Program Files",
+        "C:\Program Files (x86)",
+        $env:LOCALAPPDATA,
+        (Join-Path $env:USERPROFILE "Desktop"),
+        "C:\Games"
+    )
+
+    $foundExes = @()
+    foreach ($path in $searchPaths) {
+        if (Test-Path $path) {
+            $foundExes += Get-ChildItem -Path $path -Filter "*$appName*.exe" -Recurse -File -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName
+        }
+    }
+
+    $foundExes = $foundExes | Select-Object -Unique
+
+    $finalExe = ""
+    if ($foundExes.Count -eq 0) {
+        Write-Host "No matching executables found automatically." -ForegroundColor Yellow
+        $finalExe = Read-Host "Please enter the absolute path to the executable manually"
+    } elseif ($foundExes.Count -eq 1) {
+        $finalExe = $foundExes[0]
+        Write-Host "Found: $finalExe" -ForegroundColor Green
+    } else {
+        Write-Host "Multiple executables found:" -ForegroundColor Cyan
+        for ($i = 0; $i -lt $foundExes.Count; $i++) {
+            Write-Host "[$($i + 1)] $($foundExes[$i])"
+        }
+        $choice = Read-Host "Choose the number of the correct executable (or press Enter to specify manually)"
+        if ($choice -match '^\d+$' -and [int]$choice -le $foundExes.Count) {
+            $finalExe = $foundExes[[int]$choice - 1]
+        } else {
+            $finalExe = Read-Host "Please enter the absolute path to the executable manually"
+        }
+    }
+
+    if (-not (Test-Path $finalExe)) {
+        Write-Host "File does not exist: $finalExe" -ForegroundColor Red
+        return
+    }
+
+    # Save to custom_apps.ps1
+    $customAppsPath = Join-Path ([Environment]::GetFolderPath("MyDocuments")) "PowerShell\custom_apps.ps1"
+    $appFunction = @"
+
+function Start-$appName {
+    Start-Process -FilePath "$finalExe"
+}
+Set-Alias -Name $appName -Value Start-$appName -Force
+"@
+
+    Add-Content -Path $customAppsPath -Value $appFunction -Encoding utf8
+    Write-Host "Successfully registered alias '$appName'! Type '$appName' to launch the app. 🌸" -ForegroundColor Green
+    
+    # Reload custom apps immediately
+    . $customAppsPath
+}
+
+# Load Custom Apps
+$customAppsPath = Join-Path ([Environment]::GetFolderPath("MyDocuments")) "PowerShell\custom_apps.ps1"
+if (Test-Path $customAppsPath) {
+    . $customAppsPath
 }
 
 try {
@@ -250,6 +372,15 @@ if (Get-Command zoxide -ErrorAction SilentlyContinue) {
         zoxide init --cmd z powershell 2>$null | Out-File -FilePath $zoxideCache -Encoding utf8 -Force
     }
     . $zoxideCache 2>$null
+}
+
+# Cached Fzf Initialization
+$fzfCache = Join-Path ([Environment]::GetFolderPath("MyDocuments")) "PowerShell\fzf-cache.ps1"
+if (Get-Command fzf -ErrorAction SilentlyContinue) {
+    if (-not (Test-Path $fzfCache)) {
+        fzf --powershell 2>$null | Out-File -FilePath $fzfCache -Encoding utf8 -Force
+    }
+    . $fzfCache 2>$null
 }
 
 # Dynamic Random Greetings (Base64 encoded to prevent legacy Windows PowerShell ANSI encoding parsing crashes)
