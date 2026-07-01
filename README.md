@@ -1,14 +1,27 @@
 # 🌸 scokura-theme ⛩️
 
-`scokura-theme` (scove + sakura) is a beautiful, cute, and minimalist Japanese Sakura-themed terminal setup. It features a custom pastel color scheme, a dynamic random catgirl ASCII logo generator, and a custom folder hierarchy visualizer. Designed to work seamlessly on **Windows** (PowerShell, CMD, Git Bash) and **Arch Linux** (Bash, Zsh).
+```text
+       　　,,
+   ,＿, -ｰ'"{
+   ゛ヌ ﾉﾉﾉﾊヾ
+   ﾉ li.ﾟ ヮﾟﾉi
+   彡と}   .{つ
+   ≽^•⩊•^≼
+   ≽^-⩊-^≼
+   ///＞︿＜///
+   (>/////< " )
+   𝑴𝒆𝒐𝒘. (•- •マ,
+```
+
+W-Welcome to **scokura-theme** (scove + sakura)!! 🌸 It's a super-duper cute and aesthetic Japanese Sakura terminal setup for your shell! (>/////<) It has a dynamic random catgirl ASCII logo generator, a custom folder hierarchy visualizer, and a soft pastel color scheme! It works seamlessly on **Windows** (PowerShell, CMD, Git Bash) and **Arch Linux** (Bash, Zsh)! 𝑴𝒆𝒐𝒘. (•- •マ
 
 ---
 
 ## ✨ Features
-*   🌸 **Sakura Pastel Color Scheme:** Relaxing custom palette featuring dark cherry/lavender backgrounds with soft pink, lavender, and white accents.
-*   🐾 **Dynamic Catgirl ASCII Art:** Automatically selects one of 5 different cute catgirl ASCII logos every time you open your terminal.
-*   ⛩️ **`lt` (List-Tree) Command:** A custom directory visualizer using standard Japanese Zenkaku symbols (`☖` for folders, `⛩️` for git root, `✿` for configs) ensuring 100% font rendering support.
-*   💎 **Glassmorphic Acrylic Transparency:** Styled with a subtle 15% opacity Sakura vector branch background.
+*   🌸 **Sakura Pastel Color Scheme:** A very comfy-womfy custom palette featuring dark cherry/lavender backgrounds with soft pink, lavender, and white accents!
+*   🐾 **Dynamic Catgirl ASCII Art:** Automatically picks one of 5 different cute catgirl ASCII logos every time you open your terminal! ≽^•⩊•^≼
+*   ⛩️ **`lt` (List-Tree) Command:** A custom directory visualizer using standard Japanese Zenkaku symbols (`☖` for folders, `⛩️` for git root, `✿` for configs) ensuring 100% font rendering support!
+*   💎 **Glassmorphic Acrylic Transparency:** Styled with a subtle 15% opacity Sakura vector branch background!
 
 ---
 
