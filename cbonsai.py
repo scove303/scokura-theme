@@ -149,15 +149,20 @@ class Bonsai:
             if branch_type == TRUNK and (life < 3 or y <= 3):
                 branch_type = DYING
 
-            if branch_type == TRUNK and life > 2:
+            if branch_type in (TRUNK, SHOOT_LEFT, SHOOT_RIGHT) and life > 2:
                 shoot_cooldown -= 1
-                if shoot_cooldown <= 0 and life > self.args.multiplier // 2:
-                    shoot_cooldown = self.args.multiplier + random.randint(-1, 1)
+                if shoot_cooldown <= 0:
                     shoot_life = max(2, life - random.randint(1, 3))
-                    if random.random() < 0.5:
-                        self.grow_branch(x, y, SHOOT_LEFT, shoot_life, 0)
+                    shoot_cooldown = self.args.multiplier + random.randint(-1, 1)
+                    
+                    if branch_type == TRUNK:
+                        next_type = SHOOT_LEFT if random.random() < 0.5 else SHOOT_RIGHT
+                    elif branch_type == SHOOT_LEFT:
+                        next_type = SHOOT_LEFT if random.random() < 0.7 else DYING
                     else:
-                        self.grow_branch(x, y, SHOOT_RIGHT, shoot_life, 0)
+                        next_type = SHOOT_RIGHT if random.random() < 0.7 else DYING
+                        
+                    self.grow_branch(x, y, next_type, shoot_life, 0)
 
             if branch_type in (SHOOT_LEFT, SHOOT_RIGHT) and (life == 0 or y <= 2):
                 branch_type = DYING
