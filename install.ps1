@@ -244,43 +244,24 @@ function Register-App {
         return
     }
 
-    Write-Host "Searching for executables matching '$appName'..." -ForegroundColor Cyan
-    $searchPaths = @(
-        $env:USERPROFILE,
-        "C:\Program Files",
-        "C:\Program Files (x86)",
-        $env:LOCALAPPDATA,
-        (Join-Path $env:USERPROFILE "Desktop"),
-        "C:\Games"
-    )
+    Write-Host "Opening file selector window..." -ForegroundColor Cyan
 
-    $foundExes = @()
-    foreach ($path in $searchPaths) {
-        if (Test-Path $path) {
-            $foundExes += Get-ChildItem -Path $path -Filter "*$appName*.exe" -Recurse -File -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName
-        }
-    }
-
-    $foundExes = $foundExes | Select-Object -Unique
-
-    $finalExe = ""
-    if ($foundExes.Count -eq 0) {
-        Write-Host "No matching executables found automatically." -ForegroundColor Yellow
-        $finalExe = Read-Host "Please enter the absolute path to the executable manually"
-    } elseif ($foundExes.Count -eq 1) {
-        $finalExe = $foundExes[0]
-        Write-Host "Found: $finalExe" -ForegroundColor Green
+    # Load Windows Forms
+    Add-Type -AssemblyName System.Windows.Forms
+    $dialog = New-Object System.Windows.Forms.OpenFileDialog
+    $dialog.Filter = "Executable Files (*.exe)|*.exe|All Files (*.*)|*.*"
+    $dialog.InitialDirectory = "C:\Program Files"
+    $dialog.Title = "Select the executable for your app '$appName'"
+    
+    # Show Dialog on top
+    $dialog.ShowHelp = $true
+    
+    # Open Dialog
+    if ($dialog.ShowDialog() -eq [System.Windows.Forms.DialogResult]::OK) {
+        $finalExe = $dialog.FileName
     } else {
-        Write-Host "Multiple executables found:" -ForegroundColor Cyan
-        for ($i = 0; $i -lt $foundExes.Count; $i++) {
-            Write-Host "[$($i + 1)] $($foundExes[$i])"
-        }
-        $choice = Read-Host "Choose the number of the correct executable (or press Enter to specify manually)"
-        if ($choice -match '^\d+$' -and [int]$choice -le $foundExes.Count) {
-            $finalExe = $foundExes[[int]$choice - 1]
-        } else {
-            $finalExe = Read-Host "Please enter the absolute path to the executable manually"
-        }
+        Write-Host "Selection cancelled." -ForegroundColor Yellow
+        return
     }
 
     if (-not (Test-Path $finalExe)) {
