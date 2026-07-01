@@ -14,8 +14,8 @@ PINKS = [
 ]
 RESET = "\033[0m"
 
-# Katakana characters and symbols
-CHARS = [chr(i) for i in range(0x30A0, 0x30FF)] + ["*", "o", "+", "x", "🌸"]
+CUTE_JAP = ["🌸", "💮", "⛩️", "🍡", "🍥", "🍵", "🍣", "🍙", "🦊", "🐱", "🎏", "🎐", "🎋", "👘", "🗻", "🐾", "✨", "🐰", "🍀"]
+CHARS = [chr(i) for i in range(0x30A0, 0x30FF)] + CUTE_JAP
 
 try:
     cols, rows = os.get_terminal_size()
