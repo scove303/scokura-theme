@@ -637,7 +637,7 @@ if (Test-Path $wtSettingsPath) {
             face = "KaoriGel, FiraCode Nerd Font"
             size = 11
         }
-        $json.profiles.defaults.opacity = 70
+        $json.profiles.defaults.opacity = 0
         $json.profiles.defaults.useAcrylic = $true
         $json.profiles.defaults.backgroundImage = "$env:LOCALAPPDATA\scokura\sakura_bg.jpg"
         $json.profiles.defaults.backgroundImageOpacity = 0.15
