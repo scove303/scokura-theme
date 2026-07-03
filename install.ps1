@@ -492,8 +492,8 @@ if [ -f ~/.bashrc ]; then
 fi
 '@
 
-Set-Content -Path $bashrcPath -Value $bashrcScript -Encoding utf8
-Set-Content -Path $bashProfilePath -Value $bashProfileScript -Encoding utf8
+[System.IO.File]::WriteAllText($bashrcPath, $bashrcScript, [System.Text.Encoding]::UTF8)
+[System.IO.File]::WriteAllText($bashProfilePath, $bashProfileScript, [System.Text.Encoding]::UTF8)
 Write-Host "Configured Git Bash profiles." -ForegroundColor Green
 
 # 7. Configure CMD Clink Script
