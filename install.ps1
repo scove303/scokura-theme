@@ -560,7 +560,8 @@ foreach ($c in $clinkPaths) {
 $wtSettingsPath = Join-Path $env:LOCALAPPDATA "Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json"
 if (Test-Path $wtSettingsPath) {
     try {
-        $json = Get-Content $wtSettingsPath -Raw | ConvertFrom-Json
+        $rawJson = [System.IO.File]::ReadAllText($wtSettingsPath, [System.Text.Encoding]::UTF8)
+        $json = ConvertFrom-Json $rawJson
         
         # Add Sakura Window Theme
         $themeName = "Sakura Theme"
@@ -651,7 +652,8 @@ if (Test-Path $wtSettingsPath) {
             }
         }
 
-        $json | ConvertTo-Json -Depth 100 | Set-Content $wtSettingsPath -Encoding utf8
+        $jsonStr = ConvertTo-Json $json -Depth 100
+        [System.IO.File]::WriteAllText($wtSettingsPath, $jsonStr, [System.Text.Encoding]::UTF8)
         Write-Host "Windows Terminal settings configured successfully!" -ForegroundColor Green
     } catch {
         Write-Warning "Could not configure Windows Terminal settings automatically: $_"
