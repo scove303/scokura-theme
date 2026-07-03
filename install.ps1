@@ -88,15 +88,17 @@ Copy-Item -Path (Join-Path $psBgDir "bg1.jpg") -Destination (Join-Path $psDocDir
 
 # 5. Configure PowerShell Profiles
 $profilePaths = @(
-    (Join-Path [Environment]::GetFolderPath("MyDocuments") "PowerShell\Microsoft.PowerShell_profile.ps1"),
-    (Join-Path [Environment]::GetFolderPath("MyDocuments") "WindowsPowerShell\Microsoft.PowerShell_profile.ps1")
+    (Join-Path ([Environment]::GetFolderPath("MyDocuments")) "PowerShell\Microsoft.PowerShell_profile.ps1"),
+    (Join-Path ([Environment]::GetFolderPath("MyDocuments")) "WindowsPowerShell\Microsoft.PowerShell_profile.ps1")
 )
 
 $profileScript = @'
 [Console]::InputEncoding = [System.Text.Encoding]::UTF8
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+$Host.UI.RawUI.WindowTitle = "🌸 scokura ~ PowerShell"
+Write-Host -NoNewline "`033]2;🌸 scokura ~ PowerShell`007"
 
-$poshTheme = Join-Path [Environment]::GetFolderPath("MyDocuments") "PowerShell\scokura.omp.json"
+$poshTheme = Join-Path ([Environment]::GetFolderPath("MyDocuments")) "PowerShell\scokura.omp.json"
 
 # Cute Japanese-style Hierarchy Visualizer (List Tree)
 function Get-HierarchyVisualizer {
@@ -354,28 +356,29 @@ if (Test-Path $artDir) {
 if (Get-Command fastfetch -ErrorAction SilentlyContinue) {
     fastfetch
 }
-$poshCache = Join-Path ([Environment]::GetFolderPath("MyDocuments")) "PowerShell\oh-my-posh-cache.ps1"
 if (Get-Command oh-my-posh -ErrorAction SilentlyContinue) {
-    if (-not (Test-Path $poshCache)) {
-        oh-my-posh init pwsh --config $poshTheme 2>$null | Out-File -FilePath $poshCache -Encoding utf8 -Force
+    $poshScript = if ($PSVersionTable.PSVersion.Major -ge 6) {
+        oh-my-posh init pwsh --config $poshTheme 2>$null | Out-String
+    } else {
+        oh-my-posh init powershell --config $poshTheme 2>$null | Out-String
     }
-    . $poshCache 2>$null
+    if (-not [string]::IsNullOrWhiteSpace($poshScript)) {
+        $poshScript | Invoke-Expression
+    }
 }
-$zoxideCache = Join-Path ([Environment]::GetFolderPath("MyDocuments")) "PowerShell\zoxide-cache.ps1"
 if (Get-Command zoxide -ErrorAction SilentlyContinue) {
-    if (-not (Test-Path $zoxideCache)) {
-        zoxide init --cmd z powershell 2>$null | Out-File -FilePath $zoxideCache -Encoding utf8 -Force
+    $zoxideScript = zoxide init --cmd z powershell 2>$null | Out-String
+    if (-not [string]::IsNullOrWhiteSpace($zoxideScript)) {
+        $zoxideScript | Invoke-Expression
     }
-    . $zoxideCache 2>$null
 }
 
-# Cached Fzf Initialization
-$fzfCache = Join-Path ([Environment]::GetFolderPath("MyDocuments")) "PowerShell\fzf-cache.ps1"
+# Fzf Initialization
 if (Get-Command fzf -ErrorAction SilentlyContinue) {
-    if (-not (Test-Path $fzfCache)) {
-        fzf --powershell 2>$null | Out-File -FilePath $fzfCache -Encoding utf8 -Force
+    $fzfScript = fzf --powershell 2>$null | Out-String
+    if (-not [string]::IsNullOrWhiteSpace($fzfScript)) {
+        $fzfScript | Invoke-Expression
     }
-    . $fzfCache 2>$null
 }
 
 # Dynamic Random Greetings (Base64 encoded to prevent legacy Windows PowerShell ANSI encoding parsing crashes)
@@ -413,31 +416,32 @@ foreach ($p in $profilePaths) {
 $bashrcPath = Join-Path $env:USERPROFILE ".bashrc"
 $bashProfilePath = Join-Path $env:USERPROFILE ".bash_profile"
 
-$bashrcScript = @"
+$bashrcScript = @'
 export LANG=en_US.UTF-8
 export LC_ALL=en_US.UTF-8
+echo -ne "\033]2;🌸 scokura ~ Git Bash\007"
 clear
 
 # 1. Randomize catgirl logo
-art_dir="\$HOME/.config/fastfetch/art"
-if [ -d "\$art_dir" ]; then
-    files=("\$art_dir"/*.txt)
-    if [ \${#files[@]} -gt 0 ]; then
-        random_file="\${files[RANDOM % \${#files[@]}]}"
-        cp "\$random_file" "\$HOME/.config/fastfetch/catgirl.txt"
+art_dir="$HOME/.config/fastfetch/art"
+if [ -d "$art_dir" ]; then
+    files=("$art_dir"/*.txt)
+    if [ ${#files[@]} -gt 0 ]; then
+        random_file="${files[RANDOM % ${#files[@]}]}"
+        cp "$random_file" "$HOME/.config/fastfetch/catgirl.txt"
     fi
 fi
 
 # 2. Randomize background wallpaper
-bg_dir="\$HOME/OneDrive/Documents/PowerShell/backgrounds"
-if [ ! -d "\$bg_dir" ]; then
-    bg_dir="\$HOME/Documents/PowerShell/backgrounds"
+bg_dir="$HOME/OneDrive/Documents/PowerShell/backgrounds"
+if [ ! -d "$bg_dir" ]; then
+    bg_dir="$HOME/Documents/PowerShell/backgrounds"
 fi
-if [ -d "\$bg_dir" ]; then
-    bgs=("\$bg_dir"/*.jpg)
-    if [ \${#bgs[@]} -gt 0 ]; then
-        random_bg="\${bgs[RANDOM % \${#bgs[@]}]}"
-        cp "\$random_bg" "\$(dirname "\$bg_dir")/sakura_bg.jpg"
+if [ -d "$bg_dir" ]; then
+    bgs=("$bg_dir"/*.jpg)
+    if [ ${#bgs[@]} -gt 0 ]; then
+        random_bg="${bgs[RANDOM % ${#bgs[@]}]}"
+        cp "$random_bg" "$(dirname "$bg_dir")/sakura_bg.jpg"
     fi
 fi
 
@@ -454,13 +458,13 @@ greetings=(
     "🌸 Cherry blossoms are blooming, and so is your code! ⛩️"
     "Ganbare! You've got this! ( •̀ 🐳 • host )"
 )
-random_greeting=\${greetings[\$RANDOM % \${#greetings[@]}]}
-echo -e "\n\e[35m\$random_greeting\e[0m\n"
+random_greeting=${greetings[$RANDOM % ${#greetings[@]}]}
+echo -e "\n\e[35m$random_greeting\e[0m\n"
 
 # Custom Git & Utility Shortcuts
 gac() {
     git add .
-    git commit -m "\${1:-cute commit 🌸}"
+    git commit -m "${1:-cute commit 🌸}"
 }
 alias gp="git push"
 alias gs="git status"
@@ -469,14 +473,18 @@ alias weather="curl -s wttr.in?m"
 
 # Initialize zoxide and fzf
 if command -v zoxide &> /dev/null; then
-    eval "\$(zoxide init bash)"
+    eval "$(zoxide init bash)"
 fi
 if command -v fzf &> /dev/null; then
-    eval "\$(fzf --bash)"
+    eval "$(fzf --bash)"
 fi
 
-eval "\$(oh-my-posh init bash --config \"\$(cygpath -m \"\$HOME/OneDrive/Documents/PowerShell/scokura.omp.json\")\")"
-"@
+omp_config="$HOME/OneDrive/Documents/PowerShell/scokura.omp.json"
+if [ ! -f "$omp_config" ]; then
+    omp_config="$HOME/Documents/PowerShell/scokura.omp.json"
+fi
+eval "$(oh-my-posh init bash --config "$(cygpath -m "$omp_config")")"
+'@
 
 $bashProfileScript = @'
 if [ -f ~/.bashrc ]; then
@@ -493,9 +501,11 @@ $clinkScriptDir = Join-Path $env:LOCALAPPDATA "clink"
 if (-not (Test-Path $clinkScriptDir)) {
     New-Item -Path $clinkScriptDir -ItemType Directory -Force | Out-Null
 }
+$myDocsPath = [Environment]::GetFolderPath("MyDocuments")
 $clinkLuaPath = Join-Path $clinkScriptDir "oh-my-posh.lua"
 $clinkScript = @"
-load(io.popen('oh-my-posh init cmd --config "$($env:USERPROFILE.Replace('\', '/'))/Documents/PowerShell/scokura.omp.json"') :read("*a"))()
+os.execute('title 🌸 scokura ~ Command Prompt')
+load(io.popen('oh-my-posh init cmd --config "$($myDocsPath.Replace('\', '/'))/PowerShell/scokura.omp.json"') :read("*a"))()
 
 -- 1. Randomize catgirl logo
 local handle = io.popen('dir /b "$($env:USERPROFILE.Replace('\', '\\'))\\.config\\fastfetch\\art\\*.txt"')
@@ -512,10 +522,7 @@ if #files > 0 then
 end
 
 -- 2. Randomize background wallpaper
-local bg_handle = io.popen('dir /b "$($env:USERPROFILE.Replace('\', '\\'))\\OneDrive\\Documents\\PowerShell\\backgrounds\\*.jpg"')
-if not bg_handle then
-    bg_handle = io.popen('dir /b "$($env:USERPROFILE.Replace('\', '\\'))\\Documents\\PowerShell\\backgrounds\\*.jpg"')
-end
+local bg_handle = io.popen('dir /b "$($myDocsPath.Replace('\', '\\'))\\PowerShell\\backgrounds\\*.jpg"')
 if bg_handle then
     local bgs = {}
     for bg in bg_handle:lines() do
@@ -526,15 +533,7 @@ if bg_handle then
     if #bgs > 0 then
         math.randomseed(os.time())
         local random_bg = bgs[math.random(#bgs)]
-        local oneDrivePath = "$($env:USERPROFILE.Replace('\', '\\'))\\OneDrive\\Documents\\PowerShell\\"
-        local standardPath = "$($env:USERPROFILE.Replace('\', '\\'))\\Documents\\PowerShell\\"
-        local test_handle = io.open(oneDrivePath .. "backgrounds\\bg1.jpg", "r")
-        local copy_dest = standardPath
-        if test_handle then
-            test_handle:close()
-            copy_dest = oneDrivePath
-        end
-        os.execute('copy /y "' .. copy_dest .. 'backgrounds\\' .. random_bg .. '" "' .. copy_dest .. 'sakura_bg.jpg" > nul')
+        os.execute('copy /y "$($myDocsPath.Replace('\', '\\'))\\PowerShell\\backgrounds\\' .. random_bg .. '" "$($myDocsPath.Replace('\', '\\'))\\PowerShell\\sakura_bg.jpg" > nul')
     end
 end
 
@@ -631,7 +630,7 @@ if (Test-Path $wtSettingsPath) {
         }
         $json.profiles.defaults.opacity = 70
         $json.profiles.defaults.useAcrylic = $true
-        $json.profiles.defaults.backgroundImage = "$env:USERPROFILE\Documents\PowerShell\sakura_bg.jpg"
+        $json.profiles.defaults.backgroundImage = "$myDocsPath\PowerShell\sakura_bg.jpg"
         $json.profiles.defaults.backgroundImageOpacity = 0.15
         $json.profiles.defaults.backgroundImageStretchMode = "uniformToFill"
         $json.profiles.defaults.backgroundImageAlignment = "center"
@@ -660,7 +659,11 @@ if (Test-Path $wtSettingsPath) {
 }
 
 # 9. Set Execution Policy
-Set-ExecutionPolicy RemoteSigned -Scope CurrentUser -Force
+try {
+    Set-ExecutionPolicy RemoteSigned -Scope CurrentUser -Force
+} catch {
+    Write-Host "Note: Could not set execution policy (it might be overridden by your environment): $_" -ForegroundColor Yellow
+}
 
 Write-Host "🌸 scokura-theme installed successfully!" -ForegroundColor Green
 Write-Host "👉 Please make sure the 'KaoriGel' and 'FiraCode Nerd Font' fonts are installed 'for all users' on Windows!" -ForegroundColor Yellow
