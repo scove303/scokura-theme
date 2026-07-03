@@ -504,7 +504,7 @@ if (-not (Test-Path $clinkScriptDir)) {
 $myDocsPath = [Environment]::GetFolderPath("MyDocuments")
 $clinkLuaPath = Join-Path $clinkScriptDir "oh-my-posh.lua"
 $clinkScript = @"
-os.execute('title 🌸 scokura ~ Command Prompt')
+os.execute('chcp 65001 > nul && title 🌸 scokura ~ Command Prompt')
 load(io.popen('oh-my-posh init cmd --config "$($myDocsPath.Replace('\', '/'))/PowerShell/scokura.omp.json"') :read("*a"))()
 
 -- 1. Randomize catgirl logo
