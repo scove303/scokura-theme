@@ -84,7 +84,9 @@ Copy-Item -Path (Join-Path $repoPath "scokura.omp.json") -Destination $psDocDir 
 Copy-Item -Path (Join-Path $repoPath "cbonsai.py") -Destination $psDocDir -Force
 Copy-Item -Path (Join-Path $repoPath "matrix.py") -Destination $psDocDir -Force
 Copy-Item -Path (Join-Path $repoPath "backgrounds\*.jpg") -Destination $psBgDir -Force
-Copy-Item -Path (Join-Path $psBgDir "bg1.jpg") -Destination (Join-Path $psDocDir "sakura_bg.jpg") -Force
+$localBgDir = Join-Path $env:LOCALAPPDATA "scokura"
+if (-not (Test-Path $localBgDir)) { New-Item -Path $localBgDir -ItemType Directory -Force | Out-Null }
+Copy-Item -Path (Join-Path $psBgDir "bg1.jpg") -Destination (Join-Path $localBgDir "sakura_bg.jpg") -Force
 
 # 5. Configure PowerShell Profiles
 $profilePaths = @(
@@ -340,7 +342,9 @@ if (Test-Path $bgDir) {
     $bgFiles = Get-ChildItem -Path $bgDir -Filter *.jpg
     if ($bgFiles) {
         $randomBg = $bgFiles | Get-Random
-        Copy-Item -Path $randomBg.FullName -Destination (Join-Path ([Environment]::GetFolderPath("MyDocuments")) "PowerShell\sakura_bg.jpg") -Force
+        $localBgDir = Join-Path $env:LOCALAPPDATA "scokura"
+        if (-not (Test-Path $localBgDir)) { New-Item -Path $localBgDir -ItemType Directory -Force | Out-Null }
+        Copy-Item -Path $randomBg.FullName -Destination (Join-Path $localBgDir "sakura_bg.jpg") -Force
     }
 }
 
@@ -441,7 +445,9 @@ if [ -d "$bg_dir" ]; then
     bgs=("$bg_dir"/*.jpg)
     if [ ${#bgs[@]} -gt 0 ]; then
         random_bg="${bgs[RANDOM % ${#bgs[@]}]}"
-        cp "$random_bg" "$(dirname "$bg_dir")/sakura_bg.jpg"
+        local_bg_dir="/c/Users/scove/AppData/Local/scokura"
+        mkdir -p "$local_bg_dir"
+        cp "$random_bg" "$local_bg_dir/sakura_bg.jpg"
     fi
 fi
 
@@ -533,7 +539,9 @@ if bg_handle then
     if #bgs > 0 then
         math.randomseed(os.time())
         local random_bg = bgs[math.random(#bgs)]
-        os.execute('copy /y "$($myDocsPath.Replace('\', '\\'))\\PowerShell\\backgrounds\\' .. random_bg .. '" "$($myDocsPath.Replace('\', '\\'))\\PowerShell\\sakura_bg.jpg" > nul')
+        local local_bg_dir = "$($env:LOCALAPPDATA.Replace('\', '\\'))\\scokura"
+        os.execute('mkdir "' .. local_bg_dir .. '" > nul 2>&1')
+        os.execute('copy /y "$($myDocsPath.Replace('\', '\\'))\\PowerShell\\backgrounds\\' .. random_bg .. '" "' .. local_bg_dir .. '\\sakura_bg.jpg" > nul')
     end
 end
 
@@ -631,7 +639,7 @@ if (Test-Path $wtSettingsPath) {
         }
         $json.profiles.defaults.opacity = 70
         $json.profiles.defaults.useAcrylic = $true
-        $json.profiles.defaults.backgroundImage = "$myDocsPath\PowerShell\sakura_bg.jpg"
+        $json.profiles.defaults.backgroundImage = "$env:LOCALAPPDATA\scokura\sakura_bg.jpg"
         $json.profiles.defaults.backgroundImageOpacity = 0.15
         $json.profiles.defaults.backgroundImageStretchMode = "uniformToFill"
         $json.profiles.defaults.backgroundImageAlignment = "center"
